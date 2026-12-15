@@ -40,8 +40,8 @@ import {
   toast,
 } from './classic-ui.js';
 
-const PROGRESS_KEY = 'editorMap2.rivers.v1';
-const EXAM_KEY = 'editorMap2.riversExam.v1';
+const PROGRESS_KEY = 'mapik.rivers.v1';
+const EXAM_KEY = 'mapik.riversExam.v1';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const SHORT_ROUND = 10; // a long list of mistakes is practised in parts
 const TAP_REACH = { mouse: 16, touch: 30 }; // px around a river that still counts

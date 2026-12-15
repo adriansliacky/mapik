@@ -15,6 +15,15 @@ import { NOTICE_KEY } from './notice.js';
 export const MOVED_DISMISSED_KEY = 'mapik.movedDialog.v1';
 export const MIGRATED_KEY = 'mapik.migratedFromEm.v1';
 
+export const LEGACY_KEY_MAP = {
+  'editorMap2.rivers.v1': 'mapik.rivers.v1',
+  'editorMap2.riversExam.v1': 'mapik.riversExam.v1',
+  'editorMap2.activitySetup.v3': 'mapik.activitySetup.v3',
+  'editorMap2.lastMap.v1': 'mapik.lastMap.v1',
+  'editorMap2.language': 'mapik.language',
+  'editorMap2.sound.v1': 'mapik.sound.v1',
+};
+
 export const TRANSFER_KEYS = [
   'trafSa.settings.v2',
   'trafSa.stats.v2',
@@ -24,6 +33,12 @@ export const TRANSFER_KEYS = [
   'editorMap2.lastMap.v1',
   'editorMap2.language',
   'editorMap2.sound.v1',
+  'mapik.rivers.v1',
+  'mapik.riversExam.v1',
+  'mapik.activitySetup.v3',
+  'mapik.lastMap.v1',
+  'mapik.language',
+  'mapik.sound.v1',
 ];
 
 const MARK = '#from-em';
@@ -81,8 +96,9 @@ export function applyTransferPayload(payload, storage) {
   for (const key of TRANSFER_KEYS) {
     const value = payload[key];
     if (typeof value !== 'string' || value.length > 32768) continue;
-    if (storage.getItem(key) == null) {
-      storage.setItem(key, value);
+    const dest = LEGACY_KEY_MAP[key] || key;
+    if (storage.getItem(dest) == null) {
+      storage.setItem(dest, value);
       imported += 1;
     }
   }

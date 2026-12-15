@@ -94,7 +94,7 @@ remembered in `localStorage` under `mapik.renameNotice.v1` (`js/notice.js`).
 - Sound starts only after a user gesture, so browsers never autoplay it.
 - Mute from the **speaker button** in the home header, the **Sound** switch in
   Settings, or the `M` shortcut. The choice is stored in
-  `localStorage` under `editorMap2.sound.v1`.
+  `localStorage` under `mapik.sound.v1`.
 
 ### Map editor
 
@@ -328,7 +328,7 @@ The source language is Slovak. English is applied by
 [`js/translations.js`](js/translations.js).
 
 - The stored preference is `auto`, `sk` or `en` in
-  `localStorage` under `editorMap2.language`.
+  `localStorage` under `mapik.language`.
 - **Auto** resolves to Slovak only when the browser language starts with `sk`;
   all other languages get English.
 

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { SOUND_KEY, isMuted, setMuted, unlocksAudio } from '../js/sound.js';
 
 test('sound preference starts unmuted and can be toggled in memory', () => {
-  assert.equal(SOUND_KEY, 'editorMap2.sound.v1');
+  assert.equal(SOUND_KEY, 'mapik.sound.v1');
   assert.equal(isMuted(), false);
   setMuted(true);
   assert.equal(isMuted(), true);

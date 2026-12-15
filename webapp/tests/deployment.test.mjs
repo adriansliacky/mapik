@@ -114,7 +114,7 @@ test('the old address redirects with the mark and carries over progress via /pre
     setItem: (k, v) => store.set(k, String(v)),
   };
   assert.equal(applyTransferPayload(decoded, fakeStorage), 1);
-  assert.equal(store.get('editorMap2.rivers.v1'), '{"Dunaj":2,"Váh":1}');
+  assert.equal(store.get('mapik.rivers.v1'), '{"Dunaj":2,"Váh":1}');
   assert.equal(store.get('trafSa.stats.v2'), '{"best":100}');
   assert.equal(store.has('evil.key'), false);
   // A static _redirects rule would answer before the Worker and drop the mark.
@@ -376,7 +376,7 @@ test('sound controls are discoverable and persisted', () => {
   assert.match(html, /<kbd>M<\/kbd>/);
   assert.match(app, /initSound\(\)/);
   assert.match(app, /toggleMuted\(\)/);
-  assert.match(sound, /editorMap2\.sound\.v1/);
+  assert.match(sound, /mapik\.sound\.v1/);
   assert.match(sound, /AudioContext/);
 });
 
@@ -388,7 +388,7 @@ test('language settings and automatic translation hooks are present', () => {
   assert.match(html, /data-language="sk"/);
   assert.match(html, /data-language="en"/);
   assert.match(html, /id="homeTitle"[^>]*translate="no"/);
-  assert.match(read('js/i18n.js'), /editorMap2\.language/);
+  assert.match(read('js/i18n.js'), /mapik\.language/);
   assert.match(read('js/i18n.js'), /MutationObserver/);
   assert.match(read('js/translations.js'), /GAME_MESSAGES_EN/);
 });

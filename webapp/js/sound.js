@@ -8,7 +8,7 @@
 
 import { t } from './i18n.js';
 
-export const SOUND_KEY = 'editorMap2.sound.v1';
+export const SOUND_KEY = 'mapik.sound.v1';
 
 let muted = false;
 let started = false;

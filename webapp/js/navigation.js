@@ -8,7 +8,7 @@
 
 import { FORMATS, SETS } from './rivers-core.js';
 
-const APP_ID = 'editor-map-2';
+const APP_ID = 'mapik';
 const handlers = new Map();
 let started = false;
 let applying = false;

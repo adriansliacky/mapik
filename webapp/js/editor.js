@@ -33,7 +33,7 @@ import { defaultTitleForLanguage, getLanguage, t } from './i18n.js';
 import { navigate } from './navigation.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const LAST_MAP_KEY = 'editorMap2.lastMap.v1';
+const LAST_MAP_KEY = 'mapik.lastMap.v1';
 
 const PALETTE_VALUES = [
   0, 2236962, 4473924, 6710886, 8947848, 12303291, 14540253, 16777215,

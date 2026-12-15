@@ -46,3 +46,21 @@ test('the notice is hidden without JavaScript and can be closed from the keyboar
   assert.match(read('css/home.css'), /\.rename-notice \{ display: none; \}/);
   assert.match(html, /<button type="button" id="renameNoticeClose"[^>]*aria-label="Zavrieť oznam"/);
 });
+
+test('boot migrates legacy editorMap2.* storage keys into mapik.* without overwriting', () => {
+  const data = new Map([
+    ['editorMap2.rivers.v1', '{"dunaj":2}'],
+    ['editorMap2.language', 'en'],
+    ['mapik.language', 'sk'],
+  ]);
+  const storage = {
+    getItem: (k) => (data.has(k) ? data.get(k) : null),
+    setItem: (k, v) => data.set(k, String(v)),
+    removeItem: (k) => data.delete(k),
+  };
+  boot(Date.parse('2026-12-15T12:00:00Z'), storage);
+  assert.equal(data.get('mapik.rivers.v1'), '{"dunaj":2}');
+  assert.equal(data.get('mapik.language'), 'sk');
+  assert.equal(data.has('editorMap2.rivers.v1'), false);
+  assert.equal(data.has('editorMap2.language'), false);
+});

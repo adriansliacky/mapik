@@ -55,7 +55,7 @@ import {
   toast,
 } from './classic-ui.js';
 
-const SETUP_KEY = 'editorMap2.activitySetup.v3';
+const SETUP_KEY = 'mapik.activitySetup.v3';
 const DEFAULT_QUESTIONS = 10;
 // A touch tap is held silently for the double-tap window. If no second tap
 // arrives, the whole answer appears at once. Nothing is drawn while waiting, so
@@ -2418,7 +2418,7 @@ function pluralSk(count, one, few, many) {
 // Small read-only hook used by the verification tests and useful in the
 // browser console. It never mutates game state by itself.
 if (typeof window !== 'undefined') {
-  window.EditorMap2Game = {
+  window.MapikGame = {
     get state() { return GAME; },
     openActivitySetup,
     startActivityGame,

@@ -45,7 +45,7 @@ test('history state restores a game snapshot', () => {
     returnScreen: 'atlas',
     contextLabel: 'Výber',
   };
-  assert.deepEqual(parseRoute('', { app: 'editor-map-2', route }), route);
+  assert.deepEqual(parseRoute('', { app: 'mapik', route }), route);
 });
 
 test('routeUrl writes stable, shareable URLs', () => {

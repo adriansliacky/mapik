@@ -18,7 +18,7 @@ import {
   SEGMENT_SEPARATORS,
 } from './translations.js';
 
-export const STORAGE_KEY = 'editorMap2.language';
+export const STORAGE_KEY = 'mapik.language';
 export const PREFERENCES = ['auto', 'sk', 'en'];
 // A crawler has no reader whose language could be detected, and its browser
 // usually reports en-US. It gets the language the page declares. ("bot" alone would match Cubot phones.)

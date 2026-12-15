@@ -80,7 +80,108 @@ html:is([data-darkreader-scheme], [data-darkreader-mode]) .mark-label-bg { strok
 .zoom-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font-size: 1.5rem; line-height: 1; }
 .zoom-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
 .zoom-btn-vuc { font-size: 0.9375rem; }
+.zoom-btn-layers { position: relative; }
+.zoom-btn-layers.is-custom::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--river);
+}
+.zoom-btn-layers[aria-expanded="true"] {
+  border-color: var(--river);
+  background: var(--river-tint);
+  color: var(--river);
+}
 .zoom-controls .zoom-value { display: none; }
+
+.layers-panel {
+  position: absolute;
+  right: max(64px, calc(env(safe-area-inset-right) + 64px));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  width: min(280px, calc(100% - 24px));
+  max-height: min(420px, calc(100% - 24px));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: layers-in 140ms ease-out;
+}
+.layers-panel[hidden] { display: none; }
+@keyframes layers-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.layers-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.layers-panel-head h3 { flex: 1; min-width: 0; margin: 0; font-size: 1.0625rem; }
+.layers-panel-head .link-btn { font-size: 0.875rem; }
+.layers-panel-head .dialog-x { width: 34px; height: 34px; font-size: 1.375rem; }
+.layers-presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.layers-preset-btn {
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 130ms;
+}
+.layers-preset-btn:hover { background: var(--river-tint); }
+.layers-preset-btn.is-active {
+  border-color: var(--river);
+  background: var(--river-tint);
+  color: var(--river);
+}
+.layers-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.layer-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.9375rem;
+}
+.layer-toggle:hover { background: var(--river-tint); }
+.layer-toggle input { width: 17px; height: 17px; accent-color: var(--river); flex: 0 0 auto; margin: 0; }
+.layer-toggle-name { flex: 1; min-width: 0; }
+.layer-toggle-note { font-size: 0.8125rem; color: var(--ink-2); }
+.layer-toggle.is-locked { opacity: 0.58; cursor: not-allowed; }
+.layer-toggle.is-locked:hover { background: transparent; }
 
 .map-hint, .map-tag {
   position: absolute;
@@ -408,6 +509,11 @@ body:has(#riversScreen:not([hidden])) .toast { bottom: calc(max(12px, env(safe-a
   .map-next-float { bottom: max(64px, calc(env(safe-area-inset-bottom) + 56px)); }
   .map-tag { display: none; }
   .zoom-controls { flex-direction: row; } /* the corner below the border is empty */
+  .layers-panel {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(64px, calc(env(safe-area-inset-bottom) + 64px));
+    max-height: min(360px, calc(100% - 76px));
+  }
 
   .rivers-prompt { padding-block: 10px 8px; font-size: 1.5rem; }
   .rivers-panel { min-height: 148px; }
@@ -484,6 +590,11 @@ body:has(#riversScreen:not([hidden])) .toast { bottom: calc(max(12px, env(safe-a
 @media (orientation: landscape) and (max-height: 520px) {
   .zoom-controls { flex-direction: row; gap: 4px; }
   .zoom-btn { width: 40px; height: 40px; }
+  .layers-panel {
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(56px, calc(env(safe-area-inset-bottom) + 56px));
+    max-height: calc(100% - 68px);
+  }
   .map-tag { display: none; }
   .map-hint { inset: 6px auto auto 6px; margin: 0; font-size: 0.875rem; }
 

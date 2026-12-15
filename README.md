@@ -37,12 +37,13 @@ The homepage leads with the blind map exam until Wednesday, 16 December 2026. Af
 - **Blind map exam practice**: find, name, study and mock-exam modes for 35 Slovak rivers and 16 reservoirs, with progress for each name and an unfinished exam that can be resumed.
 - **Three games** that play the way they did in Editor máp 2, on the same maps, with difficulty levels and scoring.
 - **Eight maps** built from open map data.
+- **Customisable map layers in games**: classic 2010 layers by default, with a Detailed preset in Settings and live per-map layer toggles during any game.
 - **Map editor** with layers, colours, custom labels, freehand and shape drawing, `.mef` save/open, PNG/JPEG export and printing.
 - **City atlas** of all 74 Slovak cities with search, filters, statistics and quick training.
 - **Bilingual interface**: Slovak and English, automatic browser-language detection on the first visit and a language selector in Settings.
 - **Subtle sound cues** for answers and results, with a speaker button, a Settings switch and the `M` shortcut to mute them.
 - **What's new** changelog on the homepage with the latest releases and improvements.
-- **Guess score and distance**: the distance game reports 0–100 points and kilometres derived from each original map's printed scale bar.
+- **Guess score and distance**: the distance game reports 0–100 points and kilometres computed from each map's projection.
 - **Full review framing**: after a guess the camera fits both the guess and the correct location on screen, even when the map was zoomed far away.
 - **Smooth HUD and Next action**: wrapped target names expand the mission HUD with a measured transition, and the floating Next action waits for the review camera before it appears.
 - **Mobile-first controls**: pinch zoom, one-finger pan after zooming, double-tap and hold/slide one-finger zoom in every game (including Aim!), inertia and a locked full-map view.
@@ -79,11 +80,13 @@ The homepage leads with the blind map exam until Wednesday, 16 December 2026. Af
 - Deployment guide: [`DEPLOYMENT.md`](DEPLOYMENT.md) (English).
 - Custom domain guide: [`CUSTOM_DOMAIN.md`](CUSTOM_DOMAIN.md) (English).
 
-### Credits
+### Credits and licence
 
-Mapik is made by **Adrian Sliacky** ([adriansliacky.sk](https://adriansliacky.sk/)). It is an independent project, not affiliated with Editor máp 2 or its authors.
+Mapik is made by **Adrian Sliacky** ([adriansliacky.sk](https://adriansliacky.sk/)). It is an independent open-source project, not affiliated with Editor máp 2 or its authors.
 
-Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), Natural Earth and Wikidata. See [`DATA_SOURCES.md`](DATA_SOURCES.md).
+- Application code: [MIT License](LICENSE).
+- Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL 1.0, Slovakia map data), Natural Earth (Public Domain) and Wikidata (CC0). See [`DATA_SOURCES.md`](DATA_SOURCES.md).
+- Fonts: Alegreya Sans (SIL Open Font License 1.1).
 
 This site used to run at em.adriansliacky.sk under the name Editor máp 2.
 
@@ -121,12 +124,13 @@ Má rovnakých osem máp ako Editor máp 2: Slovensko, Európu, svet, Afriku, Á
 - **Príprava na skúšku zo slepej mapy**: hľadanie, pomenovanie, prezeranie a skúška nanečisto pre 35 riek a 16 vodných nádrží, postup pri každom názve a možnosť pokračovať v rozpracovanej skúške.
 - **Tri hry**, ktoré sa hrajú ako v programe Editor máp 2, na rovnakých mapách, s obtiažnosťami a bodovaním.
 - **Osem máp** z otvorených mapových dát.
+- **Vrstvy mapy v hrách**: predvolený klasický pohľad ako v roku 2010, podrobnejšia predvoľba v nastaveniach a prepínanie vrstiev priamo počas hry.
 - **Editor máp** s vrstvami, farbami, vlastnými popiskami, kreslením, ukladaním `.mef`, exportom PNG/JPEG a tlačou.
 - **Atlas 74 slovenských miest** s hľadaním, filtrami, štatistikami a rýchlym tréningom.
 - **Dvojjazyčné rozhranie**: slovenčina a angličtina, automatické rozpoznanie jazyka prehliadača pri prvej návšteve a výber jazyka v nastaveniach.
 - **Jemné zvukové signály** pri odpovediach a výsledkoch, s tlačidlami reproduktora, prepínačom v nastaveniach a skratkou `M` na stlmenie.
 - **Novinky** na domovskej stránke s prehľadom posledných verzií a vylepšení.
-- **Skóre tipu a vzdialenosť**: hra Traf sa! ukazuje 0–100 bodov a kilometre podľa pôvodnej mierky každej mapy.
+- **Skóre tipu a vzdialenosť**: hra Traf sa! ukazuje 0–100 bodov a kilometre vypočítané z projekcie každej mapy.
 - **Prehľad po odpovedi**: kamera vždy ukáže tip aj správne miesto, aj keď bola mapa predtým priblížená inde.
 - **Plynulé HUD a tlačidlo Ďalej**: dvojriadkový názov rozbalí HUD bez skoku a plávajúce tlačidlo Ďalej sa zobrazí až po ustálení kamery.
 - **Ovládanie na mobil**: pinch zoom, posun po priblížení, dvojité ťuknutie a podržanie s posunom na priblíženie jedným prstom vo všetkých hrách vrátane Traf sa!, zotrvačnosť a pevná mapa pri predvolenom oddialení.
@@ -149,10 +153,12 @@ Rovnaká galéria ako v anglickej časti je v priečinku [`screenshots/`](screen
 - Návod na nasadenie: [`DEPLOYMENT.md`](DEPLOYMENT.md) (anglicky).
 - Vlastná doména: [`CUSTOM_DOMAIN.md`](CUSTOM_DOMAIN.md) (anglicky).
 
-### Autori
+### Autor a licencia
 
-Mapík robí **Adrian Sliacky** ([adriansliacky.sk](https://adriansliacky.sk/)). Je to nezávislý projekt a s programom Editor máp 2 ani jeho autormi nesúvisí.
+Mapík robí **Adrian Sliacky** ([adriansliacky.sk](https://adriansliacky.sk/)). Je to nezávislý open-source projekt a&nbsp;s&nbsp;programom Editor máp 2 ani jeho autormi nesúvisí.
 
-Mapové podklady: © [prispievatelia OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), Natural Earth a&nbsp;Wikidata. Pozri [`DATA_SOURCES.md`](DATA_SOURCES.md).
+- Zdrojový kód aplikácie: [MIT licencia](LICENSE).
+- Mapové podklady: © [prispievatelia OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL 1.0, mapa Slovenska), Natural Earth (Public Domain) a&nbsp;Wikidata (CC0). Pozri [`DATA_SOURCES.md`](DATA_SOURCES.md).
+- Písmo: Alegreya Sans (SIL Open Font License 1.1).
 
 Táto stránka predtým fungovala na adrese em.adriansliacky.sk pod názvom Editor máp 2.

@@ -73,10 +73,17 @@ export const EN = {
   'Najlepšie výsledky v hrách': 'Best results in games',
   'priemer': 'average',
   'Postup je uložený len v tomto prehliadači.': 'Progress is stored only in this browser.',
+  'Preniesť postup zo starej adresy': 'Carry over progress from old address',
   'Vymazať postup': 'Clear progress',
   'Vymazať postup?': 'Clear progress?',
   'Vymazať': 'Clear',
   'Postup bol vymazaný.': 'Progress cleared.',
+  'Nový názov Mapík, nová adresa mapik.adriansliacky.sk a všetkých osem máp nakreslených nanovo z otvorených dát.':
+    'New name Mapik, new address mapik.adriansliacky.sk and all eight maps drawn again from open data.',
+  'Vrstvy mapy v hrách: predvolený klasický pohľad alebo podrobnejšie vrstvy s možnosťou prepínať ich priamo počas hry.':
+    'Map layers in games: the default classic view or more detailed layers you can toggle live while playing.',
+  'Automatický prenos uloženého postupu zo starej adresy.':
+    'Automatic carryover of saved progress from the old address.',
   'Jednoduchší výber hry: okruh, obtiažnosť a počet otázok vidíš naraz.':
     'A simpler game picker: topic, difficulty and question count at a glance.',
   'Nový vzhľad celej aplikácie vo svetlej aj tmavej téme.':
@@ -544,6 +551,7 @@ export const EN = {
   'Autor': 'Author',
   'Autor:': 'Author:',
   'Kontakt': 'Contact',
+  'Zdrojový kód': 'Source code',
   'Mapové podklady': 'Map data',
   '© prispievatelia OpenStreetMap': '© OpenStreetMap contributors',
   '© prispievatelia OpenStreetMap (ODbL), Natural Earth a Wikidata.':
@@ -652,6 +660,7 @@ export const EN = {
   'okraj mapy': 'Map margin',
   'hranice oceánov': 'Ocean boundaries',
   'ostatné moria': 'Other seas',
+  'hranica svetadiela': 'Continent border',
 
   /* Question nouns */
   'mesto': 'city',
@@ -731,6 +740,19 @@ export const EN = {
   'Stlmiť zvuk.': 'Mute sound.',
   'Krátke zvuky pri odpovediach a výsledkoch.':
     'Short sounds for answers and results.',
+  'Vrstvy mapy v hrách': 'Map layers in games',
+  'Vrstvy mapy': 'Map layers',
+  'Predvoľba vrstiev': 'Layer preset',
+  'Klasické': 'Classic',
+  'Podrobné': 'Detailed',
+  'Viac': 'More',
+  'Obnoviť': 'Reset',
+  'skúšaná vrstva': 'tested layer',
+  'Predvolené vrstvy ako v Editore máp 2. Počas hry ich môžeš kedykoľvek upraviť.':
+    'Default layers matching Editor máp 2. You can adjust them any time during a game.',
+  'Pridá k mapám hranice, vodstvo, moria a zemepisnú sieť. Vlastný výber nastavíš priamo v hre.':
+    'Adds borders, rivers, seas and the geographic grid. You can customise individual layers in a game.',
+  'Zrušiť vlastné vrstvy na mapách': 'Reset custom map layers',
   'Hotovo': 'Done',
   'Nastavenia aplikácie': 'Application settings',
 };

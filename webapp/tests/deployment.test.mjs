@@ -88,17 +88,42 @@ test('Cloudflare deployment files are present', () => {
   assert.match(read('_redirects'), /^\/google6deceeae7941a6c1\.html \/google6deceeae7941a6c1 200$/m);
 });
 
-test('the old address redirects with the mark that opens the moved dialog', async () => {
+test('the old address redirects with the mark and carries over progress via /prenos', async () => {
   const { default: worker } = await import('../../redirect/worker.js');
+  const { decodeTransferPayload, applyTransferPayload } = await import('../js/moved.js');
   const response = worker.fetch(new Request('https://em.adriansliacky.sk/slepa-mapa-slovenska/?a=1'));
   assert.equal(response.status, 301);
   assert.equal(response.headers.get('Location'), 'https://mapik.adriansliacky.sk/slepa-mapa-slovenska/?a=1#from-em');
+  // /prenos serves a noindex transfer helper and rejects open-redirect targets.
+  const prenos = worker.fetch(new Request('https://em.adriansliacky.sk/prenos?to=%2F%3Flang%3Dsk'));
+  assert.equal(prenos.status, 200);
+  assert.match(prenos.headers.get('X-Robots-Tag'), /noindex/);
+  assert.match(prenos.headers.get('Cache-Control'), /no-store/);
+  const prenosHtml = await prenos.text();
+  assert.match(prenosHtml, /https:\/\/mapik\.adriansliacky\.sk\/\?lang=sk/);
+  const evil = await worker.fetch(new Request('https://em.adriansliacky.sk/prenos?to=//evil.example/')).text();
+  assert.doesNotMatch(evil, /evil\.example/);
+  // Payload decoding handles diacritics, rejects unknown keys and does not overwrite existing progress.
+  const raw = { 'editorMap2.rivers.v1': '{"Dunaj":2,"Váh":1}', 'evil.key': 'x', 'trafSa.stats.v2': '{"best":90}' };
+  const encoded = Buffer.from(JSON.stringify(raw), 'utf8').toString('base64url');
+  const decoded = decodeTransferPayload(encoded);
+  assert.deepEqual(decoded, raw);
+  const store = new Map([['trafSa.stats.v2', '{"best":100}']]);
+  const fakeStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+  };
+  assert.equal(applyTransferPayload(decoded, fakeStorage), 1);
+  assert.equal(store.get('editorMap2.rivers.v1'), '{"Dunaj":2,"Váh":1}');
+  assert.equal(store.get('trafSa.stats.v2'), '{"best":100}');
+  assert.equal(store.has('evil.key'), false);
   // A static _redirects rule would answer before the Worker and drop the mark.
   assert.ok(!fs.existsSync(path.join(REPO, 'redirect/public/_redirects')));
   assert.ok(fs.existsSync(path.join(REPO, 'redirect/public/google6deceeae7941a6c1.html')));
   assert.match(fs.readFileSync(path.join(REPO, 'redirect/wrangler.jsonc'), 'utf8'), /"html_handling": "none"/);
   const moved = read('js/moved.js');
   assert.match(moved, /'#from-em'/);
+  assert.match(moved, /MOVED_DISMISSED_KEY/);
   assert.match(moved, /history\.replaceState/);
   // The router closes open overlays on boot; it must leave the moved dialog alone.
   assert.match(read('js/navigation.js'), /:not\(\.moved-overlay\)/);
@@ -328,10 +353,15 @@ test('Mapík is presented as an independent replacement, with its author and map
   assert.equal(app.isBasedOn, undefined);
   assert.equal(app.sameAs, undefined);
   assert.match(app.description, /náhrada programu Editor máp 2 \(2010\)/);
-  // The old repository and its account must not appear anywhere on the site.
+  // The old school repository and account must never appear anywhere on the site.
   for (const file of ['index.html', '404.html', 'manifest.webmanifest', 'package.json', 'llms.txt', 'en/index.html']) {
-    assert.doesNotMatch(read(file), /github\.com/i, file);
+    const content = read(file);
+    assert.doesNotMatch(content, /gymzv|editor-map-2-web/i, file);
+    for (const match of content.matchAll(/https?:\/\/github\.com\/[^\s"'<>)]+/gi)) {
+      assert.match(match[0], /^https:\/\/github\.com\/adriansliacky\/mapik(?:\/|$|\.)/, `${file}: ${match[0]}`);
+    }
   }
+  assert.ok(fs.existsSync(path.join(REPO, 'LICENSE')));
 });
 
 test('sound controls are discoverable and persisted', () => {
@@ -433,9 +463,9 @@ test('every view of the Slovakia map links the OpenStreetMap credit', () => {
   assert.equal(translateCore('© prispievatelia OpenStreetMap', 'en'), '© OpenStreetMap contributors');
 });
 
-test('code points at the new address; only the rename notes name the old one', () => {
+test('code points at the new address; only the rename notes and migration helper name the old one', () => {
   for (const file of fs.readdirSync(path.join(ROOT, 'js'))) {
-    if (file === 'moved.js') continue;
+    if (file === 'moved.js' || file === 'boot.js') continue;
     const lines = read(`js/${file}`).split('\n').filter((line) => line.includes('em.adriansliacky.sk'));
     for (const line of lines) assert.match(line, /aboutFormerly/, `js/${file}: ${line.trim()}`);
   }

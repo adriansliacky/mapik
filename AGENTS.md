@@ -38,7 +38,7 @@ A push to `master` that touches the site publishes it: `.github/workflows/deploy
 - Keep the interface bilingual (Slovak/English); translation wiring is described in `DEVELOPMENT.md`.
 - Follow the motion limits in `DEVELOPMENT.md`: 110–180 ms, opacity/transform only, respect `prefers-reduced-motion`.
 - Mapík is an independent product, not affiliated with Editor máp 2 or its authors. Name the original only to identify it ("nahrádza program Editor máp 2"), never as our name, and never call Mapík its new, official or web version, a remake, port or clone. Slovak "Mapík", English "Mapik".
-- The maps still come from Editor máp 2; credit them with the one map data line in the footer, About and the search pages (see `webapp/README.md`, Credits). Contact: <https://adriansliacky.sk/>. No GitHub link on the site.
+- Map data comes from open sources (OpenStreetMap ODbL, Natural Earth, Wikidata); credit them with the map data line in the footer, About, the Slovakia map views and the search pages (see `DATA_SOURCES.md`). Contact: <https://adriansliacky.sk/>. Public open-source repo: <https://github.com/adriansliacky/mapik> (MIT for code, ODbL for OSM-derived Slovakia data). Never link the old school GitHub account.
 - The home page shows a rename notice until `data-rename-until` on `<html>` in `webapp/index.html` (2027-02-28).
 - The repository is self-contained and uses relative paths. It was moved here from `Downloads` on 2026-11-27; do not reintroduce machine-specific absolute paths.
 

@@ -6,7 +6,7 @@
 | Host | Cloudflare Workers, static files only (Worker `mapik`) |
 | Configuration | [`wrangler.jsonc`](wrangler.jsonc) |
 | Published folder | `webapp/`, except what `webapp/.assetsignore` lists |
-| Repository | <https://github.com/adriansliacky/mapik> (private) |
+| Repository | <https://github.com/adriansliacky/mapik> (public, MIT) |
 | Old address | `em.adriansliacky.sk` redirects; see [`redirect/`](redirect/) |
 | Domain | see [`CUSTOM_DOMAIN.md`](CUSTOM_DOMAIN.md) |
 

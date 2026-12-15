@@ -64,6 +64,8 @@
         "@id": "https://mapik.adriansliacky.sk/#app",
         "name": "Mapík",
         "url": "https://mapik.adriansliacky.sk/",
+        "codeRepository": "https://github.com/adriansliacky/mapik",
+        "license": "https://github.com/adriansliacky/mapik/blob/master/LICENSE",
         "description": "Nezávislá náhrada programu Editor máp 2 (2010) v prehliadači: rovnakých osem máp, aktivity Vyskúšaj sa!, Traf sa! a Poskladaj!, editor máp, slepá mapa 35 riek a 16 vodných nádrží Slovenska a atlas 74 slovenských miest. S pôvodným programom ani jeho autormi nesúvisí.",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any",
@@ -232,12 +234,20 @@
             <div class="progress-list" id="progressList"></div>
           </div>
         </div>
-        <p class="progress-note">Postup je uložený len v tomto prehliadači. <button type="button" id="resetStatsBtn" class="link-btn">Vymazať postup</button></p>
+        <p class="progress-note">Postup je uložený len v tomto prehliadači. <button type="button" id="importOldProgressBtn" class="link-btn" hidden>Preniesť postup zo starej adresy</button> <button type="button" id="resetStatsBtn" class="link-btn">Vymazať postup</button></p>
       </section>
 
       <section class="home-section" id="novinky" aria-labelledby="changelogTitle">
         <h2 id="changelogTitle">Čo je nové</h2>
         <div class="changelog-list">
+          <article>
+            <h3><span class="changelog-version">v3.2</span> <time datetime="2026-12-15">15. 12. 2026</time></h3>
+            <ul>
+              <li>Nový názov Mapík, nová adresa mapik.adriansliacky.sk a všetkých osem máp nakreslených nanovo z otvorených dát.</li>
+              <li>Vrstvy mapy v hrách: predvolený klasický pohľad alebo podrobnejšie vrstvy s možnosťou prepínať ich priamo počas hry.</li>
+              <li>Automatický prenos uloženého postupu zo starej adresy.</li>
+            </ul>
+          </article>
           <article>
             <h3><span class="changelog-version">v3.1</span> <time datetime="2026-12-15">15. 12. 2026</time></h3>
             <ul>
@@ -275,7 +285,7 @@
       <footer class="home-footer">
         <p data-i18n-html="footerBrand"><b translate="no">Mapík</b> nahrádza program Editor máp 2 (2010) priamo v&nbsp;prehliadači.</p>
         <p data-i18n-html="footerIndependent">Mapík je nezávislý projekt. S&nbsp;programom Editor máp 2 ani jeho autormi nesúvisí.</p>
-        <p class="footer-made">Autor: <b><a href="https://adriansliacky.sk/">Adrian Sliacky</a></b></p>
+        <p class="footer-made">Autor: <b><a href="https://adriansliacky.sk/">Adrian Sliacky</a></b> · <a href="https://github.com/adriansliacky/mapik" rel="noopener">GitHub</a></p>
         <p class="footer-credits">Mapové podklady: © prispievatelia OpenStreetMap (ODbL), Natural Earth a Wikidata.</p>
         <a href="en/" lang="en" hreflang="en" data-i18n-skip>Slovakia map quiz in English</a>
       </footer>
@@ -603,10 +613,23 @@
             </span>
           </div>
           <div class="zoom-controls" role="group" aria-label="Ovládanie mapy">
+            <button type="button" id="classicLayersBtn" class="zoom-btn zoom-btn-layers" aria-label="Vrstvy mapy" title="Vrstvy mapy" aria-expanded="false" aria-controls="classicLayersPanel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7.5 4L10 11 2.5 7 10 3zM2.5 10.5L10 14.5l7.5-4M2.5 14L10 18l7.5-4"/></svg></button>
             <button type="button" id="classicZoomIn" class="zoom-btn" aria-label="Priblížiť" aria-keyshortcuts="+">+</button>
             <button type="button" id="classicZoomOut" class="zoom-btn" aria-label="Oddialiť" aria-keyshortcuts="-">−</button>
             <button type="button" id="classicZoomFit" class="zoom-btn zoom-btn-home" aria-label="Zobraziť celú mapu" title="Zobraziť celú mapu" aria-keyshortcuts="0"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5l5-2 5 2 5-2v12l-5 2-5-2-5 2zM7.5 3v12M12.5 5v12"/></svg></button>
             <span class="zoom-value" id="classicZoomValue">100%</span>
+          </div>
+          <div id="classicLayersPanel" class="layers-panel" role="dialog" aria-label="Vrstvy mapy" hidden>
+            <div class="layers-panel-head">
+              <h3>Vrstvy mapy</h3>
+              <button type="button" id="classicLayersReset" class="link-btn" hidden>Obnoviť</button>
+              <button type="button" id="classicLayersClose" class="dialog-x" aria-label="Zavrieť">×</button>
+            </div>
+            <div class="layers-presets" role="group" aria-label="Predvoľba vrstiev">
+              <button type="button" class="layers-preset-btn" data-classic-layer-preset="classic" aria-pressed="true">Klasické</button>
+              <button type="button" class="layers-preset-btn" data-classic-layer-preset="detailed" aria-pressed="false">Podrobné</button>
+            </div>
+            <div id="classicLayersList" class="layers-list"></div>
           </div>
           <button type="button" id="classicNextFloat" class="map-next-float" hidden>
             <span>Ďalej</span>
@@ -950,6 +973,7 @@
           <div><dt>Mapy</dt><dd>8 máp · testy, tri hry a editor</dd></div>
           <div><dt>Mapové podklady</dt><dd>© prispievatelia OpenStreetMap (ODbL), Natural Earth a Wikidata.</dd></div>
           <div><dt>Kontakt</dt><dd><a href="https://adriansliacky.sk/">adriansliacky.sk</a></dd></div>
+          <div><dt>Zdrojový kód</dt><dd><a href="https://github.com/adriansliacky/mapik" rel="noopener">github.com/adriansliacky/mapik</a> (MIT)</dd></div>
         </dl>
         <p class="fine" data-i18n-html="aboutIndependent">Mapík je nezávislý projekt. S&nbsp;programom Editor máp 2 ani jeho autormi nesúvisí.</p>
         <p class="fine" data-i18n-html="aboutFormerly">Táto stránka predtým fungovala na adrese em.adriansliacky.sk pod názvom Editor máp 2.</p>
@@ -1132,6 +1156,21 @@
             <span class="switch-label" data-sound-state>Zapnutý</span>
           </label>
           <p class="setup-field-hint">Krátke zvuky pri odpovediach a výsledkoch.</p>
+        </div>
+        <div class="setup-field settings-layers-field">
+          <span class="setup-label">Vrstvy mapy v hrách</span>
+          <div class="segmented segmented-2" role="group" aria-label="Vrstvy mapy v hrách">
+            <button type="button" class="seg-btn is-active" data-layer-preset="classic" aria-pressed="true">
+              <span class="seg-name">Klasické</span>
+              <span class="seg-count">2010</span>
+            </button>
+            <button type="button" class="seg-btn" data-layer-preset="detailed" aria-pressed="false">
+              <span class="seg-name">Podrobné</span>
+              <span class="seg-count">Viac</span>
+            </button>
+          </div>
+          <p class="setup-field-hint" id="settingsLayersHint">Predvolené vrstvy ako v Editore máp 2. Počas hry ich môžeš kedykoľvek upraviť.</p>
+          <p class="setup-field-hint"><button type="button" id="settingsLayersReset" class="link-btn" hidden>Zrušiť vlastné vrstvy na mapách</button></p>
         </div>
       </div>
       <div class="dialog-actions">

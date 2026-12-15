@@ -1,11 +1,18 @@
 {
   "name": "mapik",
-  "version": "3.1.0",
-  "private": true,
+  "version": "3.2.0",
+  "license": "MIT",
   "type": "module",
   "description": "Mapík nahrádza program Editor máp 2 (2010) priamo v prehliadači: slepá mapa riek Slovenska, Vyskúšaj sa!, Traf sa!, Poskladaj!, editor máp, osem máp a atlas 74 slovenských miest. Slovak and English UI.",
-  "author": "Adrian Sliacky",
+  "author": {
+    "name": "Adrian Sliacky",
+    "url": "https://adriansliacky.sk/"
+  },
   "homepage": "https://mapik.adriansliacky.sk/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adriansliacky/mapik.git"
+  },
   "scripts": {
     "start": "node server.mjs",
     "preview": "node server.mjs",

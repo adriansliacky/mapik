@@ -21,6 +21,14 @@ import {
   visibleLabels,
 } from './classic-data.js';
 import { MapView } from './map-view.js';
+import {
+  clearMapOverrides,
+  loadLayerPrefs,
+  mapLayerChoices,
+  resolveLayerLabels,
+  setLayerPreset,
+  toggleMapLayer,
+} from './map-layers.js';
 import { tapSlop } from './map-gestures.js';
 import { candidatesFor, nextGroupIndex, pickUnusedIndex, randomSequence } from './quiz-selection.js';
 import {
@@ -234,6 +242,9 @@ const GAME = {
   legendPending: false,
   pendingDistanceGuess: null,
   distanceGuessTimer: null,
+  layerChoices: [],
+  currentBaseLabels: [],
+  blockedLayers: [],
 };
 
 const dom = {};
@@ -330,6 +341,12 @@ function cacheDom() {
   dom.distanceValue = $('#classicDistanceValue');
   dom.distanceKm = $('#classicDistanceKm');
   dom.zoomControls = $('#classicMapViewport .zoom-controls');
+  dom.layersBtn = $('#classicLayersBtn');
+  dom.layersPanel = $('#classicLayersPanel');
+  dom.layersList = $('#classicLayersList');
+  dom.layersReset = $('#classicLayersReset');
+  dom.layersClose = $('#classicLayersClose');
+  dom.layersPresetBtns = [...document.querySelectorAll('[data-classic-layer-preset]')];
   dom.zoomIn = $('#classicZoomIn');
   dom.zoomOut = $('#classicZoomOut');
   dom.zoomFit = $('#classicZoomFit');
@@ -802,22 +819,26 @@ export async function startActivityGame(params) {
       dom.zoomValue.textContent = `${GAME.mapView.percent()}%`;
     });
 
-    const baseLabels = visibleLabels(mapEl, testEl, null);
+    GAME.layerChoices = mapLayerChoices(doc);
+    GAME.currentBaseLabels = visibleLabels(mapEl, testEl, null);
+    GAME.blockedLayers = params.mode === 'puzzle' ? puzzleBlockedLayers(doc, testEl) : [];
+    closeLayersPanel();
+
     if (params.mode === 'test') {
       prepareTest();
-      GAME.mapView.showBaseLayers(baseLabels);
+      applyGameLayers();
       GAME.active = true;
       startClock();
       nextTestQuestion();
     } else if (params.mode === 'distance') {
       prepareDistance();
-      GAME.mapView.showBaseLayers(baseLabels);
+      applyGameLayers();
       GAME.active = true;
       startClock();
       nextDistanceQuestion();
     } else {
       preparePuzzle();
-      GAME.mapView.showBaseLayers(baseLabels);
+      applyGameLayers();
       GAME.active = true;
       startClock();
       nextPuzzleQuestion();
@@ -834,6 +855,115 @@ export async function startActivityGame(params) {
     toast(`Mapu sa nepodarilo načítať: ${error.message}`, 'error');
     GAME.active = false;
   }
+}
+
+function puzzleBlockedLayers(mapDoc, testEl) {
+  if (!mapDoc || !testEl) return [];
+  const pools = groupPools(mapDoc, testEl, 99, { puzzle: true });
+  const blocked = new Set();
+  for (const pool of pools) {
+    let el = pool.source;
+    while (el && el.parentElement && el.parentElement.tagName !== 'nodelist') {
+      el = el.parentElement;
+    }
+    const label = el?.getAttribute?.('label');
+    if (label) blocked.add(label);
+  }
+  return [...blocked];
+}
+
+function applyGameLayers() {
+  if (!GAME.mapView || !GAME.params?.mapKey) return;
+  const prefs = loadLayerPrefs();
+  const resolved = resolveLayerLabels(
+    GAME.params.mapKey,
+    GAME.currentBaseLabels,
+    GAME.layerChoices,
+    prefs,
+    GAME.blockedLayers
+  );
+  GAME.mapView.showBaseLayers(resolved.labels);
+
+  if (GAME.params.mode === 'test') {
+    for (const node of GAME.candidates) {
+      GAME.mapView.setEntityVisible(nodeEntity(node), true);
+    }
+  } else if (GAME.params.mode === 'puzzle') {
+    for (const answer of GAME.answers) {
+      if (answer.entity) GAME.mapView.setEntityVisible(answer.entity, true);
+    }
+    if (GAME.puzzleTarget?.name) {
+      GAME.mapView.setEntityVisible(GAME.puzzleTarget.name, true);
+    }
+  }
+
+  dom.layersBtn?.classList.toggle('is-custom', resolved.differsFromClassic);
+  if (dom.layersPanel && !dom.layersPanel.hidden) renderLayersPanel(prefs, resolved);
+}
+
+function toggleLayersPanel() {
+  if (!dom.layersPanel) return;
+  if (!dom.layersPanel.hidden) {
+    closeLayersPanel(true);
+    return;
+  }
+  renderLayersPanel();
+  dom.layersPanel.hidden = false;
+  dom.layersBtn?.setAttribute('aria-expanded', 'true');
+  dom.layersPanel.querySelector('input:not(:disabled), button')?.focus();
+}
+
+function closeLayersPanel(restoreFocus = false) {
+  if (!dom.layersPanel || dom.layersPanel.hidden) return;
+  dom.layersPanel.hidden = true;
+  dom.layersBtn?.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) dom.layersBtn?.focus();
+}
+
+function renderLayersPanel(prefs = loadLayerPrefs(), resolved = null) {
+  if (!dom.layersList || !GAME.params?.mapKey) return;
+  const state = resolved || resolveLayerLabels(
+    GAME.params.mapKey,
+    GAME.currentBaseLabels,
+    GAME.layerChoices,
+    prefs,
+    GAME.blockedLayers
+  );
+  for (const btn of dom.layersPresetBtns || []) {
+    const active = btn.dataset.classicLayerPreset === prefs.preset && !state.hasOverride;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  }
+  if (dom.layersReset) dom.layersReset.hidden = !state.hasOverride;
+
+  const blocked = new Set(GAME.blockedLayers);
+  const frag = document.createDocumentFragment();
+  for (const label of GAME.layerChoices) {
+    const locked = blocked.has(label);
+    const checked = !locked && state.activeSet.has(label);
+    const row = document.createElement('label');
+    row.className = locked ? 'layer-toggle is-locked' : 'layer-toggle';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = checked;
+    input.disabled = locked;
+    input.addEventListener('change', () => {
+      toggleMapLayer(GAME.params.mapKey, label, GAME.currentBaseLabels, GAME.layerChoices, GAME.blockedLayers);
+    });
+    const name = document.createElement('span');
+    name.className = 'layer-toggle-name';
+    name.textContent = capitalized(t(label));
+    row.append(input, name);
+    if (locked) {
+      const note = document.createElement('span');
+      note.className = 'layer-toggle-note';
+      note.textContent = t('skúšaná vrstva');
+      row.append(note);
+    }
+    frag.append(row);
+  }
+  dom.layersList.innerHTML = '';
+  dom.layersList.append(frag);
 }
 
 function showClassicScreen() {
@@ -1255,8 +1385,8 @@ function nextTestQuestion() {
   // objects already used as answers can still appear as distractors.
   GAME.candidates = candidatesFor(pool.nodes, chosenIndex, GAME.numTargets);
 
-  const groupLabels = visibleLabels(GAME.mapEl, GAME.testEl, pool.configGroup);
-  GAME.mapView.showBaseLayers(groupLabels);
+  GAME.currentBaseLabels = visibleLabels(GAME.mapEl, GAME.testEl, pool.configGroup);
+  applyGameLayers();
 
   setQuestionNumber(GAME.questionIndex);
   const questionType = questionTypeOf(pool.configGroup);
@@ -1995,11 +2125,43 @@ function bindGameEvents() {
   dom.zoomIn.addEventListener('click', () => GAME.mapView?.zoomIn());
   dom.zoomOut.addEventListener('click', () => GAME.mapView?.zoomOut());
   dom.zoomFit.addEventListener('click', () => GAME.mapView?.fit());
+  dom.layersBtn?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    toggleLayersPanel();
+  });
+  dom.layersClose?.addEventListener('click', () => closeLayersPanel(true));
+  dom.layersReset?.addEventListener('click', () => {
+    if (!GAME.params?.mapKey) return;
+    clearMapOverrides(GAME.params.mapKey);
+  });
+  for (const btn of dom.layersPresetBtns || []) {
+    btn.addEventListener('click', () => {
+      const preset = btn.dataset.classicLayerPreset;
+      if (GAME.params?.mapKey) clearMapOverrides(GAME.params.mapKey);
+      setLayerPreset(preset);
+    });
+  }
+  document.addEventListener('pointerdown', (event) => {
+    if (!dom.layersPanel || dom.layersPanel.hidden) return;
+    if (dom.layersPanel.contains(event.target) || dom.layersBtn?.contains(event.target)) return;
+    closeLayersPanel();
+  });
+  window.addEventListener('maplayers:change', () => {
+    if (GAME.mapView && !dom.classicScreen.hidden) applyGameLayers();
+  });
+  window.addEventListener('i18n:change', () => {
+    if (dom.layersPanel && !dom.layersPanel.hidden) renderLayersPanel();
+  });
   document.addEventListener('keydown', (event) => {
     if (dom.classicScreen.hidden) return;
     if (!document.querySelector('#helpOverlay')?.hidden) return;
     if (document.querySelector('.overlay.is-open')) return;
     const inControl = event.target.closest?.('button, a, input, select, textarea, [contenteditable]');
+    if (event.key === 'Escape' && dom.layersPanel && !dom.layersPanel.hidden) {
+      event.preventDefault();
+      closeLayersPanel(true);
+      return;
+    }
     if ((event.key === 'Enter' || event.key === ' ') && !inControl && !dom.next.disabled && !dom.next.hidden) {
       event.preventDefault();
       dom.next.click();
@@ -2059,6 +2221,7 @@ function disposeClassicGame() {
     dom.distanceLegend.classList.remove('is-top-left');
   }
   stopClock();
+  closeLayersPanel();
   GAME.active = false;
   GAME.finalShown = false;
   removePuzzleHandle();

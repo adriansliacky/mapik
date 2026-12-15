@@ -5,6 +5,7 @@ import { initActivities, openActivityFromQuery } from './classic-activities.js';
 import { initEditor, openEditorAt } from './editor.js';
 import { initFullscreen } from './fullscreen.js';
 import { initHero } from './hero.js';
+import { initLayerSettings } from './map-layers.js';
 import { initRenameNotice } from './notice.js';
 import { initRivers } from './rivers.js';
 import { registerRoute, startRouter } from './navigation.js';
@@ -15,6 +16,7 @@ async function boot() {
     initFullscreen();
     initRivers();
     initHero();
+    initLayerSettings();
     initRenameNotice();
     await initActivities();
     await initEditor();

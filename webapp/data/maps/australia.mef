@@ -1,0 +1,158 @@
+<mapdata mapSymbol="mc_map_Australia" mapName="Austrália">
+  <signature>
+    <id>mapik</id>
+    <name>Mapík</name>
+    <version>1.0</version>
+    <copyright>Adrian Sliacky; map data: Natural Earth (public domain); Wikidata (CC0)</copyright>
+    <url>https://mapik.adriansliacky.sk/</url>
+    <saved>2026-12-15</saved>
+  </signature>
+  <nodelist label="Austrália" markSymbol="legend" nodeColor="any" nodeVisible="any" markVisible="hidden">
+    <node label="štáty" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" transparent="true" sort="true">
+      <node label="Americká Samoa" markLabel="Americká Samoa" entity="staty_Americka_Samoa" markX="560.4" markY="307.8" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Ashmorov a Cartierov ostrov" markLabel="Ashmorov a Cartierov ostrov" entity="staty_Ashmorov_a_Cartierov_ostrov" markX="119.8" markY="295.0" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Cookove ostrovy" markLabel="Cookove ostrovy" entity="staty_Cookove_ostrovy" markX="633.6" markY="355.6" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Fidži" markLabel="Fidži" entity="staty_Fidzi" markX="484.8" markY="331.9" testLevel="1" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Filipíny" markLabel="Filipíny" entity="staty_Filipiny" markX="105.1" markY="96.3" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Francúzska Polynézia" markLabel="Francúzska Polynézia" entity="staty_Francuzska_Polynezia" markX="702.9" markY="330.6" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Guam" markLabel="Guam" entity="staty_Guam" markX="261.5" markY="120.8" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Indonézia" markLabel="Indonézia" entity="staty_Indonezia" markX="56.7" markY="217.6" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Kiribati" markLabel="Kiribati" entity="staty_Kiribati" markX="649.8" markY="198.9" testLevel="2" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Marshallove ostrovy" markLabel="Marshallove ostrovy" entity="staty_Marshallove_ostrovy" markX="439.3" markY="163.5" testLevel="3" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Mikronézia" markLabel="Mikronézia" entity="staty_Mikronezia" markX="352.1" markY="165.0" testLevel="2" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Nauru" markLabel="Nauru" entity="staty_Nauru" markX="410.4" markY="214.7" testLevel="3" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Niue" markLabel="Niue" entity="staty_Niue" markX="566.0" markY="340.5" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Norfolk" markLabel="Norfolk" entity="staty_Norfolk" markX="417.3" markY="411.5" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Nová Kaledónia" markLabel="Nová Kaledónia" entity="staty_Nova_Kaledonia" markX="397.8" markY="354.1" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Nový Zéland" markLabel="Nový Zéland" entity="staty_Novy_Zeland" markX="426.0" markY="536.4" testLevel="1" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Palau" markLabel="Palau" entity="staty_Palau" markX="193.5" markY="160.8" testLevel="3" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Papua-Nová Guinea" markLabel="Papua-Nová Guinea" entity="staty_Papua_Nova_Guinea" markX="250.2" markY="248.4" testLevel="1" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Samoa" markLabel="Samoa" entity="staty_Samoa" markX="548.7" markY="303.2" testLevel="2" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Severné Mariány" markLabel="Severné Mariány" entity="staty_Severne_Mariany" markX="268.4" markY="108.6" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Šalamúnove ostrovy" markLabel="Šalamúnove ostrovy" entity="staty_Salamunove_ostrovy" markX="366.1" markY="276.0" testLevel="1" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Tonga" markLabel="Tonga" entity="staty_Tonga" markX="530.2" markY="355.4" testLevel="3" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Tuvalu" markLabel="Tuvalu" entity="staty_Tuvalu" markX="492.7" markY="268.3" testLevel="3" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Vanuatu" markLabel="Vanuatu" entity="staty_Vanuatu" markX="410.5" markY="315.1" testLevel="2" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Východný Timor" markLabel="Východný Timor" entity="staty_Vychodny_Timor" markX="134.3" markY="270.6" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Wallis a Futuna" markLabel="Wallis a Futuna" entity="staty_Wallis_a_Futuna" markX="510.6" markY="307.6" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+    </node>
+    <node label="Austrálsky zväz" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" transparent="true">
+      <node label="spolkové štáty" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" transparent="true" sort="true">
+        <node label="Južná Austrália" markLabel="Južná Austrália" entity="Australsky_zvaz_Juzna_Australia" markX="203.5" markY="414.9" testLevel="2" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Nový Južný Wales" markLabel="Nový Južný Wales" entity="Australsky_zvaz_Novy_Juzny_Wales" markX="276.5" markY="437.3" testLevel="2" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Queensland" markLabel="Queensland" entity="Australsky_zvaz_Queensland" markX="263.4" markY="372.1" testLevel="1" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Tasmánia" markLabel="Tasmánia" entity="Australsky_zvaz_Tasmania" markX="274.2" markY="511.2" testLevel="3" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Viktória" markLabel="Viktória" entity="Australsky_zvaz_Viktoria" markX="248.8" markY="469.8" testLevel="2" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Západná Austrália" markLabel="Západná Austrália" entity="Australsky_zvaz_Zapadna_Australia" markX="107.0" markY="394.5" testLevel="1" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+      </node>
+      <node label="teritóriá" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" transparent="true" sort="true">
+        <node label="Severné teritórium" markLabel="Severné teritórium" entity="Australsky_zvaz_Severne_teritorium" markX="186.2" markY="339.9" testLevel="1" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Teritórium austrálskeho hlavného mesta" markLabel="Teritórium austrálskeho hlavného mesta" entity="Australsky_zvaz_Teritorium_australskeho_hlavneho_mesta" markX="290.0" markY="459.3" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+        <node label="Teritórium Jervis Bay" markLabel="Teritórium Jervis Bay" entity="Australsky_zvaz_Teritorium_Jervis_Bay" markX="301.5" markY="457.0" testLevel="0" markSymbol="region" nodeColor="0x010101" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      </node>
+    </node>
+    <node label="mestá" markSymbol="town" nodeColor="any" nodeVisible="visible" markVisible="hidden">
+      <node label="hlavné mestá" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden" sort="true">
+        <node label="Honiara" markLabel="Honiara" entity="hlavne_mesta_Honiara" markX="363.6" markY="274.7" testLevel="1" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Port Moresby" markLabel="Port Moresby" entity="hlavne_mesta_Port_Moresby" markX="278.1" markY="274.9" testLevel="1" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Suva" markLabel="Suva" entity="hlavne_mesta_Suva" markX="487.6" markY="334.1" testLevel="1" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Wellington" markLabel="Wellington" entity="hlavne_mesta_Wellington" markX="463.1" markY="504.9" testLevel="1" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+      </node>
+      <node label="ostatné hlavné mestá" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden" sort="true">
+        <node label="Apia" markLabel="Apia" entity="ostatne_hlavne_mesta_Apia" markX="553.5" markY="304.6" testLevel="2" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Dalap-Uliga-Darrit" markLabel="Dalap-Uliga-Darrit" entity="ostatne_hlavne_mesta_Dalap_Uliga_Darrit" markX="440.3" markY="163.5" testLevel="3" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Funafuti" markLabel="Funafuti" entity="ostatne_hlavne_mesta_Funafuti" markX="492.8" markY="268.4" testLevel="3" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Melekeok" markLabel="Melekeok" entity="ostatne_hlavne_mesta_Melekeok" markX="193.8" markY="160.9" testLevel="3" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Nuku’alofa" markLabel="Nuku’alofa" entity="ostatne_hlavne_mesta_Nuku_alofa" markX="530.1" markY="355.0" testLevel="3" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Palikir" markLabel="Palikir" entity="ostatne_hlavne_mesta_Palikir" markX="351.6" markY="164.7" testLevel="2" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Port Vila" markLabel="Port Vila" entity="ostatne_hlavne_mesta_Port_Vila" markX="419.7" markY="331.3" testLevel="2" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Tarawa" markLabel="Tarawa" entity="ostatne_hlavne_mesta_Tarawa" markX="451.2" markY="202.2" testLevel="2" markSymbol="town" nodeColor="0xffff00" nodeVisible="visible" markVisible="hidden"/>
+      </node>
+      <node label="ostatné mestá" markSymbol="town" nodeColor="0x888888" nodeVisible="visible" markVisible="hidden" sort="true">
+        <node label="Auckland" markLabel="Auckland" entity="ostatne_mesta_Auckland" markX="463.0" markY="470.0" testLevel="1" markSymbol="town" nodeColor="0x888888" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Dunedin" markLabel="Dunedin" entity="ostatne_mesta_Dunedin" markX="434.3" markY="542.4" testLevel="2" markSymbol="town" nodeColor="0x888888" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Christchurch" markLabel="Christchurch" entity="ostatne_mesta_Christchurch" markX="448.7" markY="523.0" testLevel="1" markSymbol="town" nodeColor="0x888888" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Lae" markLabel="Lae" entity="ostatne_mesta_Lae" markX="276.7" markY="256.4" testLevel="1" markSymbol="town" nodeColor="0x888888" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Mt.  Hagen" markLabel="Mt.  Hagen" entity="ostatne_mesta_Mt_Hagen" markX="258.1" markY="250.6" testLevel="2" markSymbol="town" nodeColor="0x888888" nodeVisible="visible" markVisible="hidden"/>
+        <node label="Napier" markLabel="Napier" entity="ostatne_mesta_Napier" markX="477.5" markY="490.5" testLevel="3" markSymbol="town" nodeColor="0x888888" nodeVisible="visible" markVisible="hidden"/>
+      </node>
+    </node>
+    <node label="jazerá" markSymbol="lake" nodeColor="0x2222ff" nodeVisible="visible" markVisible="hidden" sort="true">
+      <node label="Gairdnerovo jazero" markLabel="Gairdnerovo jazero" entity="jazera_Gairdnerovo_jazero" markX="203.1" markY="430.4" testLevel="1" markSymbol="lake" nodeColor="0x2222ff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Torrensovo jazero" markLabel="Torrensovo jazero" entity="jazera_Torrensovo_jazero" markX="215.4" markY="425.7" testLevel="1" markSymbol="lake" nodeColor="0x2222ff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+    </node>
+    <node label="rieky" markSymbol="river" nodeColor="0x2222ff" nodeVisible="visible" markVisible="hidden" sort="true">
+      <node label="Darling" markLabel="Darling" entity="rieky_Darling" markX="257.3" markY="427.2" testLevel="1" markSymbol="river" nodeColor="0x2222ff" nodeVisible="visible" markVisible="hidden"/>
+      <node label="Murray" markLabel="Murray" entity="rieky_Murray" markX="256.3" markY="459.8" testLevel="1" markSymbol="river" nodeColor="0x2222ff" nodeVisible="visible" markVisible="hidden"/>
+    </node>
+    <node label="povrchové celky" markSymbol="geo" nodeColor="any" nodeVisible="visible" markVisible="hidden" transparent="true" sort="true">
+      <node label="Centrálny chrbát" markLabel="Centrálny chrbát" entity="povrchove_celky_Centralny_chrbat" markX="255.9" markY="249.5" testLevel="3" markSymbol="geo" nodeColor="0xdfbf8f" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Gibsonova púšť" markLabel="Gibsonova púšť" entity="povrchove_celky_Gibsonova_pust" markX="128.0" markY="378.1" testLevel="3" markSymbol="geo" nodeColor="0xafaf00" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Južné Alpy" markLabel="Južné Alpy" entity="povrchove_celky_Juzne_Alpy" markX="420.4" markY="531.6" testLevel="2" markSymbol="geo" nodeColor="0xdfbf8f" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Nullarborská nížina" markLabel="Nullarborská nížina" entity="povrchove_celky_Nullarborska_nizina" markX="142.2" markY="426.9" testLevel="2" markSymbol="geo" nodeColor="0x7fdf7f" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Veľká artézska panva" markLabel="Veľká artézska panva" entity="povrchove_celky_Velka_artezska_panva" markX="241.4" markY="389.8" testLevel="1" markSymbol="geo" nodeColor="0x7fdf7f" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Veľká piesočná púšť" markLabel="Veľká piesočná púšť" entity="povrchove_celky_Velka_piesocna_pust" markX="126.1" markY="351.3" testLevel="1" markSymbol="geo" nodeColor="0xafaf00" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Veľká Viktóriina púšť" markLabel="Veľká Viktóriina púšť" entity="povrchove_celky_Velka_Viktoriina_pust" markX="132.8" markY="404.9" testLevel="2" markSymbol="geo" nodeColor="0xafaf00" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="Veľké predelové vrchy" markLabel="Veľké predelové vrchy" entity="povrchove_celky_Velke_predelove_vrchy" markX="278.5" markY="363.2" testLevel="1" markSymbol="geo" nodeColor="0xdfbf8f" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+    </node>
+    <node label="ostrovy, polostrovy" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" transparent="true" sort="true">
+      <node label="Havaj" markLabel="Havaj" entity="ostrovy_polostrovy_Havaj" markX="662.2" markY="77.9" testLevel="2" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Havajské ostrovy" markLabel="Havajské ostrovy" entity="ostrovy_polostrovy_Havajske_ostrovy" markX="617.3" markY="51.5" testLevel="2" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Južný ostrov" markLabel="Južný ostrov" entity="ostrovy_polostrovy_Juzny_ostrov" markX="426.0" markY="536.4" testLevel="3" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Karolíny" markLabel="Karolíny" entity="ostrovy_polostrovy_Karoliny" markX="340.3" markY="177.4" testLevel="1" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Kiribati" markLabel="Kiribati" entity="ostrovy_polostrovy_Kiribati" markX="622.8" markY="209.2" testLevel="1" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Líniové ostrovy" markLabel="Líniové ostrovy" entity="ostrovy_polostrovy_Liniove_ostrovy" markX="648.5" markY="210.1" testLevel="2" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Melanézia" markLabel="Melanézia" entity="ostrovy_polostrovy_Melanezia" markX="410.7" markY="333.9" testLevel="1" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Mikronézia" markLabel="Mikronézia" entity="ostrovy_polostrovy_Mikronezia" markX="361.4" markY="138.8" testLevel="1" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Moluky" markLabel="Moluky" entity="ostrovy_polostrovy_Moluky" markX="150.4" markY="245.7" testLevel="2" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Nová Guinea" markLabel="Nová Guinea" entity="ostrovy_polostrovy_Nova_Guinea" markX="240.2" markY="249.1" testLevel="3" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Nový Zéland" markLabel="Nový Zéland" entity="ostrovy_polostrovy_Novy_Zeland" markX="473.6" markY="482.1" testLevel="2" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Polynézia" markLabel="Polynézia" entity="ostrovy_polostrovy_Polynezia" markX="665.7" markY="316.7" testLevel="1" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Severný ostrov" markLabel="Severný ostrov" entity="ostrovy_polostrovy_Severny_ostrov" markX="470.4" markY="485.3" testLevel="3" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Tasmánia" markLabel="Tasmánia" entity="ostrovy_polostrovy_Tasmania" markX="274.2" markY="511.2" testLevel="3" markSymbol="island" nodeColor="0xbbbbbb" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+    </node>
+    <node label="moria a oceány" markSymbol="sea" nodeColor="any" nodeVisible="visible" markVisible="hidden">
+      <node label="moria" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="visible" markVisible="hidden" sort="true">
+        <node label="Arafurské more" markLabel="Arafurské more" entity="moria_Arafurske_more" markX="198.8" markY="267.6" testLevel="1" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+        <node label="Bandské more" markLabel="Bandské more" entity="moria_Bandske_more" markX="138.3" markY="249.5" testLevel="1" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+        <node label="Jávske more" markLabel="Jávske more" entity="moria_Javske_more" markX="26.3" markY="243.7" testLevel="2" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+        <node label="Juhočínske more" markLabel="Juhočínske more" entity="moria_Juhocinske_more" markX="60.6" markY="117.2" testLevel="1" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+        <node label="Karpentársky záliv" markLabel="Karpentársky záliv" entity="moria_Karpentarsky_zaliv" markX="224.6" markY="309.1" testLevel="3" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+        <node label="Sulaweské more" markLabel="Sulaweské more" entity="moria_Sulaweske_more" markX="114.3" markY="186.7" testLevel="2" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+        <node label="Suluské more" markLabel="Suluské more" entity="moria_Suluske_more" markX="95.8" markY="157.9" testLevel="3" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+        <node label="Timorské more" markLabel="Timorské more" entity="moria_Timorske_more" markX="151.3" markY="285.4" testLevel="3" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+        <node label="Východočínske more" markLabel="Východočínske more" entity="moria_Vychodocinske_more" markX="127.4" markY="21.9" testLevel="2" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      </node>
+      <node label="oceány" markSymbol="sea" nodeColor="0x7fccff" nodeVisible="visible" markVisible="hidden" sort="true">
+        <node label="Indický oceán" markLabel="Indický oceán" entity="oceany_Indicky_ocean" markX="88.4" markY="551.6" testLevel="1" markSymbol="sea" nodeColor="0x7fccff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+        <node label="Tichý oceán" markLabel="Tichý oceán" entity="oceany_Tichy_ocean" markX="670.5" markY="424.7" testLevel="1" markSymbol="sea" nodeColor="0x7fccff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      </node>
+      <node label="svetový oceán" markLabel="svetový oceán" entity="svetovy_ocean" markX="25.3" markY="605.4" testLevel="0" markSymbol="sea" nodeColor="0x7fccff" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="okraj mapy" markLabel="okraj mapy" entity="okraj_mapy" markX="16.9" markY="12.8" testLevel="0" markSymbol="legend" nodeColor="0x000000" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="hranice oceánov" markLabel="hranice oceánov" entity="hranice_oceanov" markX="276.1" markY="552.4" testLevel="0" markSymbol="legend" nodeColor="0x000000" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+    </node>
+    <node label="ostatné moria" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="hidden" markVisible="hidden" sort="true">
+      <node label="Filipínske more" markLabel="Filipínske more" entity="ostatne_moria_Filipinske_more" markX="182.9" markY="88.6" testLevel="0" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Koralové more" markLabel="Koralové more" entity="ostatne_moria_Koralove_more" markX="353.8" markY="344.0" testLevel="0" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Tasmanovo more" markLabel="Tasmanovo more" entity="ostatne_moria_Tasmanovo_more" markX="362.7" markY="495.4" testLevel="0" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+      <node label="Veľký austrálsky záliv" markLabel="Veľký austrálsky záliv" entity="ostatne_moria_Velky_australsky_zaliv" markX="165.1" markY="456.8" testLevel="0" markSymbol="sea" nodeColor="0x0099ff" nodeVisible="hidden" markVisible="hidden" nopuzzle="true"/>
+    </node>
+    <node label="pobrežie" markLabel="pobrežie" entity="pobrezie" markX="421.5" markY="620.0" testLevel="0" markSymbol="legend" nodeColor="0x000000" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+    <node label="zemepisná sieť" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden">
+      <node label="40° j. š." markLabel="40° j. š." entity="zemepisna_siet_40_j_s" markX="421.0" markY="494.6" testLevel="0" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="20° j. š." markLabel="20° j. š." entity="zemepisna_siet_20_j_s" markX="421.0" markY="347.1" testLevel="0" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="20° s. š." markLabel="20° s. š." entity="zemepisna_siet_20_s_s" markX="421.0" markY="75.3" testLevel="0" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="rovník" markLabel="rovník" entity="zemepisna_siet_rovnik" markX="421.0" markY="211.2" testLevel="1" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="obratník Raka" markLabel="obratník Raka" entity="zemepisna_siet_obratnik_Raka" markX="421.0" markY="51.1" testLevel="1" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="obratník Kozorožca" markLabel="obratník Kozorožca" entity="zemepisna_siet_obratnik_Kozorozca" markX="421.0" markY="371.3" testLevel="1" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="120° v. d." markLabel="120° v. d." entity="zemepisna_siet_120_v_d" markX="95.7" markY="298.9" testLevel="0" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="140° v. d." markLabel="140° v. d." entity="zemepisna_siet_140_v_d" markX="229.8" markY="298.9" testLevel="0" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="160° v. d." markLabel="160° v. d." entity="zemepisna_siet_160_v_d" markX="364.0" markY="298.9" testLevel="0" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="160° z. d." markLabel="160° z. d." entity="zemepisna_siet_160_z_d" markX="632.2" markY="298.9" testLevel="0" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="140° z. d." markLabel="140° z. d." entity="zemepisna_siet_140_z_d" markX="766.3" markY="298.9" testLevel="0" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+      <node label="180. poludník" markLabel="180. poludník" entity="zemepisna_siet_180_poludnik" markX="498.1" markY="298.9" testLevel="1" markSymbol="legend" nodeColor="0x0066bf" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+    </node>
+    <node label="mierka mapy" markLabel="mierka mapy" entity="mierka_mapy" markX="99.2" markY="610.0" testLevel="0" markSymbol="legend" nodeColor="0x111111" nodeVisible="visible" markVisible="hidden" nopuzzle="true"/>
+  </nodelist>
+  <drawinglist/>
+</mapdata>

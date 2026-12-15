@@ -1,0 +1,11 @@
+// The old address em.adriansliacky.sk: redirects only. Publish with
+// `npx wrangler deploy --config redirect/wrangler.jsonc` from the repository root.
+{
+  "name": "editor-map-2",
+  "compatibility_date": "2026-12-14",
+  "assets": { "directory": "./public/" },
+  "workers_dev": false,
+  "preview_urls": false,
+  // keep the proxied DNS record for `em`; see CUSTOM_DOMAIN.md
+  "routes": [{ "pattern": "em.adriansliacky.sk/*", "zone_name": "adriansliacky.sk" }]
+}

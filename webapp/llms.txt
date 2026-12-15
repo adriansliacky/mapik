@@ -1,0 +1,32 @@
+# Mapik
+
+> Free browser map games for learning the geography of Slovakia and the world, in Slovak and English. Blind map of 35 Slovak rivers and 16 reservoirs with a mock exam, 74 Slovak cities, three games on eight maps and a map editor. No account, no ads, no tracking.
+
+Mapik (Slovak: Mapík) is an independent browser replacement for the Slovak school program Editor máp 2 (2010): the same eight maps, the activities Test yourself!, Aim! and Assemble!, and a map editor. It is not affiliated with that program or its authors. Made by Adrian Sliacky (https://adriansliacky.sk/).
+
+Map data: © OpenStreetMap contributors (ODbL), Natural Earth and Wikidata.
+
+## Pages
+
+- [Home and all games](https://mapik.adriansliacky.sk/): the games themselves; needs JavaScript
+- [Slepá mapa Slovenska: rieky a vodné nádrže online](https://mapik.adriansliacky.sk/slepa-mapa-slovenska/): Precvič si slepú mapu 35 riek a 16 vodných nádrží Slovenska. Skúška nanečisto, mapa s názvami, zoznam s popisom a slepá mapa na vytlačenie. Zadarmo.
+- [Mestá Slovenska na slepej mape: 74 miest online](https://mapik.adriansliacky.sk/mesta-slovenska/): Nájdeš na slepej mape Žilinu, Levice aj Sninu? Precvič si 74 slovenských miest v troch obtiažnostiach. Mapa s názvami, zoznam miest a hra zadarmo.
+- [Slovakia Map Quiz and Geography Games | Mapik](https://mapik.adriansliacky.sk/en/): Mapik replaces Editor máp 2 (2010) in your browser: map quizzes of Slovakia, Europe and the world on eight maps, a mock exam and a map editor. Free.
+- [Slovakia Rivers Map Quiz: 35 Rivers, 16 Reservoirs](https://mapik.adriansliacky.sk/en/slovakia-rivers-map-quiz/): Learn the rivers of Slovakia on a blind map: a free quiz with 35 rivers and 16 reservoirs, a labelled map, a full list and a printable blank map.
+- [Slovakia Cities Map Quiz: 74 Cities on a Blank Map](https://mapik.adriansliacky.sk/en/slovakia-cities-map-quiz/): Can you find Žilina, Levice and Snina on a blank map? Practise 74 cities of Slovakia in three levels, with a labelled map and a full list. Free.
+
+## Open a game directly
+
+Add `lang=en` or `lang=sk` to choose the language.
+
+- [Rivers and reservoirs quiz](https://mapik.adriansliacky.sk/?lang=en&mode=rivers)
+- [Mock exam](https://mapik.adriansliacky.sk/?lang=en&mode=rivers&format=exam)
+- [Aim! on the map of Slovakia](https://mapik.adriansliacky.sk/?lang=en&mode=distance&map=slovensko)
+- [Test yourself! on the map of Europe](https://mapik.adriansliacky.sk/?lang=en&mode=test&map=europa)
+- [Assemble! on the map of the world](https://mapik.adriansliacky.sk/?lang=en&mode=puzzle&map=svet)
+- [Atlas of 74 Slovak cities](https://mapik.adriansliacky.sk/?lang=en&view=atlas)
+- [Map editor](https://mapik.adriansliacky.sk/?lang=en&editor=1)
+
+## Contact
+
+- [Adrian Sliacky](https://adriansliacky.sk/)

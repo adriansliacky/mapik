@@ -1,0 +1,21 @@
+# Dependencies / tooling
+node_modules/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+
+# Wrangler (Cloudflare)
+.wrangler/
+
+# The original 2010 program: kept on this computer for reference, never published
+software/
+
+# Downloaded map sources (untrusted input for scripts/build-maps.mjs)
+webapp/data-src/

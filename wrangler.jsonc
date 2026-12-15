@@ -1,0 +1,10 @@
+// Cloudflare Workers, static files only. Publish with `npm run deploy` in webapp/.
+{
+  "name": "mapik",
+  "compatibility_date": "2026-12-14",
+  "assets": { "directory": "./webapp/", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+  "workers_dev": false,
+  "preview_urls": false,
+  // needs a proxied DNS record for `mapik`; see CUSTOM_DOMAIN.md
+  "routes": [{ "pattern": "mapik.adriansliacky.sk/*", "zone_name": "adriansliacky.sk" }]
+}

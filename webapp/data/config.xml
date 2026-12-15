@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+	<windowTitle value="Mapík"/>
+	<helpURL value="help/index.html"/>
+
+	<testTitle value="Vyskúšaj sa!"/>
+	<testQuestion>Nájdi na mape ENTITYTYPE<b><font color="#1d4e89">ENTITYNAME</font></b>.</testQuestion>
+	<correctTestAnswer><b><font color="#1b7a3c">Áno, presne tak!</font></b></correctTestAnswer>
+	<incorrectTestAnswer><b><font color="#b3261e">Tentoraz nie.</font></b>%20Zelená značka ukazuje správne miesto.</incorrectTestAnswer>
+	<nextTestQuestion>Pokračuj tlačidlom „Ďalej“.</nextTestQuestion>
+	<lastTestQuestion>Klikni na „Ďalej“ a uvidíš výsledok.</lastTestQuestion>
+	<testFinalScore>Správne:<b><font color="#7a3e12">CORRECTQ</font></b>%20z<b><font color="#7a3e12">TOTALQ</font></b>%20otázok, čas<b><font color="#7a3e12">TOTALTIME</font></b>, úspešnosť<b><font color="#7a3e12">PERCENT&#160;%</font></b>.</testFinalScore>
+	<distanceTitle value="Traf sa!"/>
+	<distanceQuestion>Klikni čo najbližšie na ENTITYTYPE<b><font color="#1d4e89">ENTITYNAME</font></b>.</distanceQuestion>
+	<distanceFinalScore>Spolu máš<b><font color="#7a3e12">TOTALSCORE</font></b>%20bodov za<b><font color="#7a3e12">TOTALTIME</font></b>, úspešnosť<b><font color="#7a3e12">PERCENT&#160;%</font></b>.</distanceFinalScore>
+	<puzzleTitle value="Poskladaj!"/>
+	<puzzleTollerance value="15"/>
+	<puzzleQuestion>Potiahni ENTITYTYPE<b><font color="#1d4e89">ENTITYNAME</font></b>%20na správne miesto.</puzzleQuestion>
+	<puzzleMinSize value="20"/>
+	<correctPuzzleAnswer><b><font color="#1b7a3c">Sedí presne.</font></b></correctPuzzleAnswer>
+	<incorrectPuzzleAnswer><b><font color="#b3261e">ENTITYNAME patrí inam.</font></b></incorrectPuzzleAnswer>
+	<nextPuzzleQuestion>Pokračuj tlačidlom „Ďalej“.</nextPuzzleQuestion>
+	<lastPuzzleQuestion>Klikni na „Ďalej“ a uvidíš výsledok.</lastPuzzleQuestion>
+	<puzzleFinalScore>Na správnom mieste:<b><font color="#7a3e12">CORRECTQ</font></b>%20z<b><font color="#7a3e12">TOTALQ</font></b>%20ENTITYTYPE, čas<b><font color="#7a3e12">TOTALTIME</font></b>, úspešnosť<b><font color="#7a3e12">PERCENT&#160;%</font></b>.</puzzleFinalScore>
+	<distanceAnswer min="85" max="100"><b><font color="#1b7a3c">Skvelý zásah!</font></b>%20Body za tip:<b><font color="#1b7a3c">SCORE</font></b>.</distanceAnswer>
+	<distanceAnswer min="60" max="84"><b><font color="#1d4e89">Blízko.</font></b>%20Body za tip:<b><font color="#1d4e89">SCORE</font></b>.</distanceAnswer>
+	<distanceAnswer min="1" max="59"><b><font color="#1d4e89">Ďaleko od cieľa.</font></b>%20Body za tip:<b><font color="#1d4e89">SCORE</font></b>.</distanceAnswer>
+	<distanceAnswer min="0" max="0"><b><font color="#b3261e">Úplne mimo.</font></b>%20Tentoraz bez bodu.</distanceAnswer>
+
+	<defaultlevels>
+		<level label="ľahká" maxLevel="1" numTargets="3"/>
+		<level label="stredná" maxLevel="2" numTargets="5"/>
+		<level label="ťažká" maxLevel="3" numTargets="7"/>
+	</defaultlevels>
+
+	<globalMapList>
+		<map mapName="Slovensko" dataFileName="slovensko" objectFileName="slovensko" mapSymbol="mc_map_Slovensko"/>
+		<map mapName="svet" dataFileName="svet" objectFileName="svet" mapSymbol="mc_map_svet"/>
+		<map mapName="Európa" dataFileName="europa" objectFileName="europa" mapSymbol="mc_map_Europa"/>
+		<map mapName="Afrika" dataFileName="afrika" objectFileName="afrika" mapSymbol="mc_map_Afrika"/>
+		<map mapName="Ázia" dataFileName="azia" objectFileName="azia" mapSymbol="mc_map_Azia"/>
+		<map mapName="Severná Amerika" dataFileName="severna_amerika" objectFileName="severna_amerika" mapSymbol="mc_map_Severna_Amerika"/>
+		<map mapName="Južná Amerika" dataFileName="juzna_amerika" objectFileName="juzna_amerika" mapSymbol="mc_map_Juzna_Amerika"/>
+		<map mapName="Austrália" dataFileName="australia" objectFileName="australia" mapSymbol="mc_map_Australia"/>
+	</globalMapList>
+	<newFileMapList>
+		<map label="Slovensko" mapName="Slovensko"/>
+		<map label="Svet" mapName="svet"/>
+		<map label="Európa" mapName="Európa"/>
+		<map label="Afrika" mapName="Afrika"/>
+		<map label="Ázia" mapName="Ázia"/>
+		<map label="Severná Amerika" mapName="Severná Amerika"/>
+		<map label="Južná Amerika" mapName="Južná Amerika"/>
+		<map label="Austrália" mapName="Austrália"/>
+	</newFileMapList>
+
+	<testMapList>
+		<map label="Slovensko" mapName="Slovensko">
+			<visibleNode label="hranica SR"/>
+			<test label="skúšať všetko">
+				<group label="vodné nádrže" question="vodnú nádrž">
+					<visibleNode label="rieky"/>
+				</group>
+				<group label="rieky" question="rieku"/>
+				<group label="VÚC" question=""/>
+				<group label="okresy" question="">
+					<visibleNode label="VÚC"/>
+				</group>
+				<group label="chránené územie" question=""/>
+				<group label="geomorfologické celky" question="geomorfologický celok"/>
+				<group label="mestá" question="mesto">
+					<visibleNode label="rieky"/>
+					<visibleNode label="VÚC"/>
+				</group>
+			</test>
+			<test label="vodné nádrže">
+				<visibleNode label="rieky"/>
+				<group label="vodné nádrže" question="vodnú nádrž"/>
+			</test>
+			<test label="rieky">
+				<group label="rieky" question="rieku"/>
+			</test>
+			<test label="vyššie územné celky">
+				<group label="VÚC" question=""/>
+			</test>
+			<test label="okresy">
+				<visibleNode label="VÚC"/>
+				<group label="okresy" question=""/>
+			</test>
+			<test label="chránené územia">
+				<group label="chránené územie" question=""/>
+			</test>
+			<test label="chránené krajinné oblasti">
+				<group label="CHKO" question=""/>
+			</test>
+			<test label="geomorfologické celky">
+				<visibleNode label="rieky"/>
+				<group label="geomorfologické celky" question="geomorfologický celok"/>
+			</test>
+			<test label="mestá">
+				<visibleNode label="rieky"/>
+				<visibleNode label="VÚC"/>
+				<group label="mestá" question="mesto"/>
+			</test>
+		</map>
+		<map label="Svet" mapName="svet">
+			<visibleNode label="kontinenty, svetadiely"/>
+			<visibleNode label="rieky"/>
+			<test label="skúšať všetko">
+				<group label="štáty" question="štát"/>
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+				<group label="rieky" question="rieku"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="povrchové celky" question="povrchový celok"/>
+				<group label="kontinenty, svetadiely" question=""/>
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+			<test label="štáty">
+				<group label="štáty" question="štát"/>
+			</test>
+			<test label="hlavné mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="rieky">
+				<visibleNode label="jazerá"/>
+				<group label="rieky" question="rieku"/>
+			</test>
+			<test label="jazerá">
+				<visibleNode label="rieky"/>
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="ostrovy, polostrovy">
+				<group label="ostrovy, polostrovy" question=""/>
+			</test>
+			<test label="kontinenty, svetadiely">
+				<group label="kontinenty, svetadiely" question=""/>
+			</test>
+			<test label="moria a oceány">
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+		</map>
+		<map label="Európa" mapName="Európa">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="rieky"/>
+			<test label="skúšať všetko">
+				<group label="štáty" question="štát"/>
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="rieky" question="rieku"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="povrchové celky" question="povrchový celok"/>
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+			<test label="štáty">
+				<group label="štáty" question="štát"/>
+			</test>
+			<test label="hlavné mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="rieky">
+				<group label="rieky" question="rieku"/>
+			</test>
+			<test label="jazerá">
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="ostrovy, polostrovy">
+				<group label="ostrovy, polostrovy" question=""/>
+			</test>
+			<test label="moria a oceány">
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+		</map>
+		<map label="Afrika" mapName="Afrika">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="rieky"/>
+			<test label="skúšať všetko">
+				<group label="štáty" question="štát"/>
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="rieky" question="rieku"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="vodopády" question=""/>
+				<group label="povrchové celky" question="povrchový celok"/>
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+			<test label="štáty">
+				<group label="štáty" question="štát"/>
+			</test>
+			<test label="hlavné mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="rieky">
+				<group label="rieky" question="rieku"/>
+			</test>
+			<test label="jazerá">
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="ostrovy, polostrovy">
+				<group label="ostrovy, polostrovy" question=""/>
+			</test>
+			<test label="moria a oceány">
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+		</map>
+		<map label="Ázia" mapName="Ázia">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="rieky"/>
+			<test label="skúšať všetko">
+				<group label="štáty" question="štát"/>
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="rieky" question="rieku"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="povrchové celky" question="povrchový celok"/>
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+			<test label="štáty">
+				<group label="štáty" question="štát"/>
+			</test>
+			<test label="hlavné mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="rieky">
+				<group label="rieky" question="rieku"/>
+			</test>
+			<test label="jazerá">
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="ostrovy, polostrovy">
+				<group label="ostrovy, polostrovy" question=""/>
+			</test>
+			<test label="moria a oceány">
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+		</map>
+		<map label="Severná Amerika" mapName="Severná Amerika">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="rieky"/>
+			<test label="skúšať všetko">
+				<group label="štáty" question="štát"/>
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="rieky" question="rieku"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="vodopády" question=""/>
+				<group label="povrchové celky" question="povrchový celok"/>
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+			<test label="štáty">
+				<group label="štáty" question="štát"/>
+			</test>
+			<test label="hlavné mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="rieky">
+				<group label="rieky" question="rieku"/>
+			</test>
+			<test label="jazerá">
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="ostrovy, polostrovy">
+				<group label="ostrovy, polostrovy" question=""/>
+			</test>
+			<test label="moria a oceány">
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+		</map>
+		<map label="Južná Amerika" mapName="Južná Amerika">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="rieky"/>
+			<test label="skúšať všetko">
+				<group label="štáty" question="štát"/>
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="rieky" question="rieku"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="vodopády" question=""/>
+				<group label="povrchové celky" question="povrchový celok"/>
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+			<test label="štáty">
+				<group label="štáty" question="štát"/>
+			</test>
+			<test label="hlavné mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+				</group>
+			</test>
+			<test label="rieky">
+				<group label="rieky" question="rieku"/>
+			</test>
+			<test label="jazerá">
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="ostrovy, polostrovy">
+				<group label="ostrovy, polostrovy" question=""/>
+			</test>
+			<test label="moria a oceány">
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+		</map>
+		<map label="Austrália" mapName="Austrália">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="rieky"/>
+			<test label="skúšať všetko">
+				<group label="štáty" question="štát"/>
+				<group label="Austrálsky zväz" question=""/>
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+					<visibleNode label="Austrálsky zväz"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+					<visibleNode label="Austrálsky zväz"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+					<visibleNode label="Austrálsky zväz"/>
+				</group>
+				<group label="rieky" question="rieku"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="povrchové celky" question="povrchový celok"/>
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+			<test label="štáty">
+				<group label="štáty" question="štát"/>
+				<group label="Austrálsky zväz" question=""/>
+			</test>
+			<test label="hlavné mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+					<visibleNode label="Austrálsky zväz"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+					<visibleNode label="Austrálsky zväz"/>
+				</group>
+			</test>
+			<test label="mestá">
+				<group label="hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+					<visibleNode label="Austrálsky zväz"/>
+				</group>
+				<group label="ostatné hlavné mestá" question="hlavné mesto">
+					<visibleNode label="štáty"/>
+					<visibleNode label="Austrálsky zväz"/>
+				</group>
+				<group label="ostatné mestá" question="mesto">
+					<visibleNode label="štáty"/>
+					<visibleNode label="Austrálsky zväz"/>
+				</group>
+			</test>
+			<test label="povrchové celky">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="ostrovy, polostrovy">
+				<group label="ostrovy, polostrovy" question=""/>
+			</test>
+			<test label="moria a oceány">
+				<group label="moria" question=""/>
+				<group label="oceány" question=""/>
+			</test>
+		</map>
+	</testMapList>
+
+	<distanceMapList>
+		<map label="Slovensko" mapName="Slovensko">
+			<visibleNode label="hranica SR"/>
+			<visibleNode label="rieky"/>
+			<test label="skúšať všetko" question="">
+				<group label="mestá" question="mesto"/>
+				<group label="vodné nádrže" question="vodnú nádrž"/>
+				<group label="geomorfologické celky" question="geomorfologický celok"/>
+				<group label="chránené územie" question=""/>
+			</test>
+			<test label="mestá" question="mesto">
+				<group label="mestá" question="mesto"/>
+			</test>
+			<test label="vodné nádrže" question="vodnú nádrž">
+				<group label="vodné nádrže" question="vodnú nádrž"/>
+			</test>
+			<test label="geomorfologické celky" question="geomorfologický celok">
+				<group label="geomorfologické celky" question="geomorfologický celok"/>
+			</test>
+			<test label="chránené územia" question="">
+				<group label="chránené územie" question=""/>
+			</test>
+		</map>
+		<map label="Svet" mapName="svet">
+			<visibleNode label="kontinenty, svetadiely"/>
+			<visibleNode label="moria a oceány"/>
+			<test label="skúšať všetko" question="">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="hlavné mestá" question="hlavné mesto">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+			</test>
+			<test label="mestá" question="mesto">
+				<group label="ostatné mestá" question="mesto"/>
+			</test>
+			<test label="jazerá" question="jazero">
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky" question="povrchový celok">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+		</map>
+		<map label="Európa" mapName="Európa">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="moria a oceány"/>
+			<visibleNode label="hranica svetadiela"/>
+			<test label="skúšať všetko" question="">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="hlavné mestá" question="hlavné mesto">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+			</test>
+			<test label="mestá" question="">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+			</test>
+			<test label="jazerá" question="jazero">
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky" question="povrchový celok">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+		</map>
+		<map label="Afrika" mapName="Afrika">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="moria a oceány"/>
+			<test label="skúšať všetko" question="">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="hlavné mestá" question="hlavné mesto">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+			</test>
+			<test label="mestá" question="">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+			</test>
+			<test label="jazerá" question="jazero">
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky" question="povrchový celok">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+		</map>
+		<map label="Ázia" mapName="Ázia">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="moria a oceány"/>
+			<visibleNode label="hranica svetadiela"/>
+			<test label="skúšať všetko" question="">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="hlavné mestá" question="hlavné mesto">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+			</test>
+			<test label="mestá" question="">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+			</test>
+			<test label="jazerá" question="jazero">
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky" question="povrchový celok">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+		</map>
+		<map label="Severná Amerika" mapName="Severná Amerika">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="moria a oceány"/>
+			<test label="skúšať všetko" question="">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="hlavné mestá" question="hlavné mesto">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+			</test>
+			<test label="mestá" question="">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+			</test>
+			<test label="jazerá" question="jazero">
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky" question="povrchový celok">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+		</map>
+		<map label="Južná Amerika" mapName="Južná Amerika">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="moria a oceány"/>
+			<test label="skúšať všetko" question="">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+				<group label="jazerá" question="jazero"/>
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+			<test label="hlavné mestá" question="hlavné mesto">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+			</test>
+			<test label="mestá" question="">
+				<group label="hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné hlavné mestá" question="hlavné mesto"/>
+				<group label="ostatné mestá" question="mesto"/>
+			</test>
+			<test label="jazerá" question="jazero">
+				<group label="jazerá" question="jazero"/>
+			</test>
+			<test label="povrchové celky" question="povrchový celok">
+				<group label="povrchové celky" question="povrchový celok"/>
+			</test>
+		</map>
+	</distanceMapList>
+
+	<puzzleMapList>
+		<map label="Svet" mapName="svet">
+			<visibleNode label="kontinenty, svetadiely"/>
+			<visibleNode label="moria a oceány"/>
+			<visibleNode label="rieky"/>
+			<visibleNode label="jazerá"/>
+			<test label="štáty" question="štát" answer="štátov">
+				<group label="štáty" question="štát"/>
+			</test>
+		</map>
+		<map label="Európa" mapName="Európa">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="moria a oceány"/>
+			<visibleNode label="rieky"/>
+			<visibleNode label="jazerá"/>
+			<test label="štáty" question="štát" answer="štátov">
+				<group label="štáty" question="štát"/>
+			</test>
+		</map>
+		<map label="Afrika" mapName="Afrika">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="moria a oceány"/>
+			<visibleNode label="rieky"/>
+			<visibleNode label="jazerá"/>
+			<test label="štáty" question="štát" answer="štátov">
+				<group label="štáty" question="štát"/>
+			</test>
+		</map>
+		<map label="Ázia" mapName="Ázia">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="moria a oceány"/>
+			<visibleNode label="rieky"/>
+			<visibleNode label="jazerá"/>
+			<test label="štáty" question="štát" answer="štátov">
+				<group label="štáty" question="štát"/>
+			</test>
+		</map>
+		<map label="Severná Amerika" mapName="Severná Amerika">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="moria a oceány"/>
+			<visibleNode label="rieky"/>
+			<visibleNode label="jazerá"/>
+			<test label="štáty" question="štát" answer="štátov">
+				<group label="štáty" question="štát"/>
+			</test>
+		</map>
+		<map label="Južná Amerika" mapName="Južná Amerika">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="moria a oceány"/>
+			<visibleNode label="rieky"/>
+			<visibleNode label="jazerá"/>
+			<test label="štáty" question="štát" answer="štátov">
+				<group label="štáty" question="štát"/>
+			</test>
+		</map>
+		<map label="Austrália" mapName="Austrália">
+			<visibleNode label="pobrežie"/>
+			<visibleNode label="moria a oceány"/>
+			<visibleNode label="rieky"/>
+			<visibleNode label="jazerá"/>
+			<test label="štáty" question="štát" answer="štátov">
+				<group label="štáty" question="štát"/>
+			</test>
+			<test label="Austrálsky zväz" question="" answer="území">
+				<group label="Austrálsky zväz" question=""/>
+			</test>
+		</map>
+	</puzzleMapList>
+</config>

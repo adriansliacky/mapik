@@ -1,0 +1,13 @@
+{
+  "host": "mapik.adriansliacky.sk",
+  "key": "55b0baf929dc1dd197012a636861d6d5",
+  "keyLocation": "https://mapik.adriansliacky.sk/55b0baf929dc1dd197012a636861d6d5.txt",
+  "urls": [
+    "https://mapik.adriansliacky.sk/",
+    "https://mapik.adriansliacky.sk/slepa-mapa-slovenska/",
+    "https://mapik.adriansliacky.sk/mesta-slovenska/",
+    "https://mapik.adriansliacky.sk/en/",
+    "https://mapik.adriansliacky.sk/en/slovakia-rivers-map-quiz/",
+    "https://mapik.adriansliacky.sk/en/slovakia-cities-map-quiz/"
+  ]
+}

@@ -1,0 +1,5 @@
+# The old address em.adriansliacky.sk sends every path to the same path on Mapík.
+# Google's verification file stays here so the old Search Console property
+# remains verified for the change of address.
+/google6deceeae7941a6c1.html /google6deceeae7941a6c1 200
+/* https://mapik.adriansliacky.sk/:splat 301

@@ -1,0 +1,9 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  ! Cache-Control
+  Cache-Control: public, max-age=600
+
+/data/maps/*.mef
+  Content-Type: application/xml; charset=utf-8

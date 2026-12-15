@@ -1,0 +1,42 @@
+{
+  "name": "Mapík",
+  "short_name": "Mapík",
+  "description": "Mapík nahrádza program Editor máp 2 (2010) priamo v prehliadači: slepá mapa riek a nádrží Slovenska, Vyskúšaj sa!, Traf sa!, Poskladaj!, editor máp a atlas 74 miest. / Mapik replaces Editor máp 2 (2010) in your browser: a blind map of Slovak rivers and reservoirs, Test yourself!, Aim!, Assemble!, a map editor and an atlas of 74 cities.",
+  "lang": "sk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dfebf0",
+  "theme_color": "#dfebf0",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "games"
+  ]
+}

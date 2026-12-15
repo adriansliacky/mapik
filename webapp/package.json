@@ -1,0 +1,26 @@
+{
+  "name": "mapik",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mapík nahrádza program Editor máp 2 (2010) priamo v prehliadači: slepá mapa riek Slovenska, Vyskúšaj sa!, Traf sa!, Poskladaj!, editor máp, osem máp a atlas 74 slovenských miest. Slovak and English UI.",
+  "author": "Adrian Sliacky",
+  "homepage": "https://mapik.adriansliacky.sk/",
+  "scripts": {
+    "start": "node server.mjs",
+    "preview": "node server.mjs",
+    "lint:js": "node scripts/check.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:watch": "node --test --watch \"tests/*.test.mjs\"",
+    "verify": "npm run lint:js && npm test",
+    "fetch:maps": "node scripts/fetch-map-sources.mjs",
+    "build:maps": "node scripts/build-maps.mjs",
+    "build:rivers": "node scripts/build-maps.mjs --map=slovensko",
+    "build:pages": "node scripts/build-pages.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "deploy": "npm run verify && npx --yes wrangler@4.173.1 deploy --config ../wrangler.jsonc && npm run indexnow"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

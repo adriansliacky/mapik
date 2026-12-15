@@ -1,0 +1,580 @@
+/* Everything that is played on a map: the shared map viewport, the river
+   blind map, the classic games and the quick city game. */
+
+/* --- map viewport -------------------------------------------------------- */
+
+.map-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  cursor: crosshair;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.map-viewport.is-answered { cursor: default; }
+.map-viewport.is-dragging { cursor: grabbing; }
+.game-screen.mode-quiz .map-viewport:not(.is-answered) { cursor: pointer; }
+
+.map-host { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+.map-canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+/* Promote the canvas only during a gesture. Left promoted, some mobile
+   browsers keep a low-resolution picture of the vector map. */
+.map-canvas.is-gesturing { will-change: transform; }
+
+.map-scene { display: block; overflow: visible; }
+/* Keep line work crisp at every zoom level. */
+.map-scene :is(path, line, polyline, polygon),
+.legacy-map-svg :is(path, line, polyline, polygon) { vector-effect: non-scaling-stroke; }
+
+.map-mark .mark-icon { filter: drop-shadow(0 1px 1.5px rgb(14 36 51 / 22%)); }
+.map-mark .mark-halo { fill: #fff; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.map-mark .mark-label-bg { fill: rgb(255 255 255 / 94%); stroke: rgb(14 36 51 / 16%); stroke-width: 1; }
+.map-mark .mark-label-text { fill: #0e2433; font: 600 11.5px/1 "Segoe UI", system-ui, sans-serif; dominant-baseline: middle; }
+.map-mark .mark-label-stem { display: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 2 2; stroke-linecap: round; }
+.map-mark:is([data-label-placement="above"], [data-label-placement="below"]) .mark-label-stem { display: block; }
+.map-mark[data-symbol="guess"] .mark-halo { display: none; }
+.map-mark:is([data-symbol="guess"], [data-symbol="target"]) .mark-icon { transform: scale(1.2); }
+.map-mark[data-state="ask"] .mark-halo { stroke-dasharray: 2.4 2; }
+.map-mark[data-state="correct"] { color: #15803d !important; }
+.map-mark[data-state="incorrect"] { color: #dc2626 !important; }
+.map-mark[data-state="edit"] { color: #4f46e5 !important; }
+.map-mark[data-state="user"] { color: #7c3aed !important; }
+.map-mark:is([data-state="correct"], [data-state="incorrect"]) .mark-halo { stroke-width: 2.5; }
+.map-mark[data-state="correct"] .mark-label-bg { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.25; }
+.map-mark[data-state="correct"] .mark-label-text { fill: #14532d; font-weight: 700; }
+.map-mark[data-state="incorrect"] .mark-label-bg { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.25; }
+.map-mark[data-state="incorrect"] .mark-label-text { fill: #991b1b; font-weight: 700; }
+.map-mark:focus { outline: none; }
+.map-mark:focus .mark-halo { stroke-width: 3.2; filter: drop-shadow(0 0 3px #dd7300); }
+.entity-focus { filter: drop-shadow(0 0 2.5px #0a62a9) drop-shadow(0 0 1px #fff); }
+@media (pointer: coarse) { .map-mark .mark-hit { r: 22px; } }
+
+.map-guide, .distance-guide { stroke: #3f4f66; stroke-width: 2; stroke-dasharray: 6 5; opacity: 0.82; vector-effect: non-scaling-stroke; }
+.map-guide-underlay, .distance-guide-underlay { stroke: rgb(255 255 255 / 92%); stroke-width: 4.5; stroke-dasharray: none; opacity: 1; vector-effect: non-scaling-stroke; }
+.puzzle-handle { touch-action: none; }
+.puzzle-handle:hover circle { stroke: rgb(202 138 4 / 90%) !important; }
+
+.mark-label-input { height: 36px; min-height: 0 !important; padding: 4px 9px !important; border: 2px solid var(--river) !important; box-shadow: var(--shadow); }
+
+/* Dark Reader recolours SVG fills, which can put dark text on dark labels.
+   `revert-layer` falls back to the presentation attributes; it is Dark
+   Reader's documented escape hatch. */
+html:is([data-darkreader-scheme], [data-darkreader-mode]) :is(.mark-label-bg, .mark-label-text, .mark-halo, .guess-label-bg, .guess-label-text, .marker-correct .label-bg, .marker-correct .label-text) { fill: revert-layer !important; }
+html:is([data-darkreader-scheme], [data-darkreader-mode]) .mark-label-bg { stroke: revert-layer !important; }
+
+/* --- controls on the map ------------------------------------------------- */
+
+.zoom-controls {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.zoom-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font-size: 1.5rem; line-height: 1; }
+.zoom-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.zoom-btn-vuc { font-size: 0.9375rem; }
+.zoom-controls .zoom-value { display: none; }
+
+.map-hint, .map-tag {
+  position: absolute;
+  z-index: 4;
+  padding: 3px 10px;
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  pointer-events: none;
+}
+.map-hint { inset: 10px 12px auto; width: fit-content; margin-inline: auto; text-align: center; }
+.map-tag { left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); max-width: calc(100% - 90px); }
+
+/* The OpenStreetMap credit (ODbL) wherever the Slovakia map is shown. The
+   bottom-left corner is free on phones, where the map tag is hidden; on wider
+   screens the tag moves up to make room. */
+.map-credit {
+  position: absolute;
+  left: env(safe-area-inset-left, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 5;
+  padding: 4px 8px;
+  border-top-right-radius: var(--r);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.map-credit:hover { color: var(--ink); text-decoration: underline; }
+.map-credit:focus-visible { outline-offset: -3px; }
+/* Below 340px the zoom buttons reach into the corner. */
+@media (max-width: 340px) { .map-credit { padding-inline: 6px; font-size: 0.6875rem; } }
+.map-viewport:has(> .map-credit:not([hidden])) .map-tag { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 24px); }
+
+.map-next-float {
+  position: absolute;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 8;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 1px solid var(--river);
+  border-radius: var(--r);
+  background: var(--river);
+  color: var(--on-river);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  transform: translateX(-50%);
+}
+
+.distance-legend {
+  position: absolute;
+  top: 12px;
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 7;
+  display: grid;
+  gap: 6px;
+  width: max-content;
+  max-width: min(260px, calc(100% - 24px));
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--paper);
+  line-height: 1.25;
+  pointer-events: none;
+}
+.distance-legend.is-top-left { right: auto; left: max(12px, env(safe-area-inset-left)); }
+.distance-legend-item { display: flex; align-items: flex-start; gap: 8px; }
+.distance-legend-copy > * { display: block; }
+.distance-legend-swatch { display: grid; flex: none; place-items: center; width: 20px; height: 20px; border: 2px solid var(--ok); border-radius: 50%; color: var(--ok); font-size: 0.8125rem; font-weight: 800; line-height: 1; }
+.distance-legend-guess .distance-legend-swatch { border-color: var(--bad); }
+.distance-legend-foot { display: flex; gap: 20px; padding-top: 8px; border-top: 1px solid var(--line); }
+.distance-legend-stat > span { display: block; color: var(--ink-2); font-size: 0.9375rem; }
+.distance-legend-stat b { font-size: 1.1875rem; white-space: nowrap; }
+
+/* --- classic and quick game frame ---------------------------------------- */
+
+.game-screen, .classic-screen, .rivers-screen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--ground);
+}
+.classic-screen { position: relative; }
+.game-body { position: relative; min-height: 0; overflow: hidden; }
+
+.game-topbar {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto auto;
+  align-items: center;
+  gap: 6px 24px;
+  min-height: 76px;
+  padding: max(8px, env(safe-area-inset-top)) var(--edge-r) 10px var(--edge-l);
+}
+.topbar-row, .mission-hud { display: contents; }
+.classic-title-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.game-title { font-size: 1.3125rem; }
+.classic-context { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.25; }
+.topbar-actions { order: 4; display: flex; gap: 8px; }
+
+.mission-object { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.mission-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--paper); color: var(--mission-color, var(--river)); }
+.mission-icon svg { width: 26px; height: 26px; }
+.mission-copy { display: grid; min-width: 0; line-height: 1.15; }
+.mission-kicker { color: var(--ink-2); }
+.mission-kicker.is-correct { color: var(--ok); font-weight: 700; }
+.mission-kicker.is-partial { color: var(--river); font-weight: 700; }
+.mission-kicker.is-wrong { color: var(--bad); font-weight: 700; }
+/* Wrap between words; a word breaks only when it is wider than the whole
+   column (min-width: 0 lets the column, not the longest word, set the width). */
+.mission-name { min-width: 0; font-size: 1.625rem; font-weight: 800; overflow-wrap: break-word; }
+.mission-type { display: none; }
+
+.mission-stats { display: flex; gap: 22px; }
+.mission-stat { display: grid; line-height: 1.2; }
+.mission-stat-label { color: var(--ink-2); font-size: 0.9375rem; }
+.mission-stat-value { font-size: 1.1875rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.mission-stat-sep { color: var(--ink-2); }
+#correctValue, #classicCorrectValue { color: var(--ok); }
+#wrongValue, #classicWrongValue { color: var(--bad); }
+.mission-stat-average, .mission-stat-last { display: none; }
+
+.win-btn:not(:disabled):is(#nextBtn, #classicNextBtn, .result-reopen-btn) { border-color: var(--river); background: var(--river); color: var(--on-river); }
+
+.game-progress { height: 4px; background: var(--line); overflow: hidden; }
+.game-topbar .game-progress { position: absolute; inset: auto 0 0; }
+.game-progress span { display: block; height: 100%; background: var(--river); transform: scaleX(0); transform-origin: left; transition: transform 150ms var(--ease); }
+
+/* quick city game */
+.map-stage { position: absolute; transform-origin: 50% 50%; }
+.map-img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.map-img-inline > :is(svg, img) { display: block; width: 100%; height: 100%; overflow: visible; }
+.marker-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+:is(.guess-label-text, .marker-result-label text, .candidate-label-text) { font: 700 11px/1 "Segoe UI", system-ui, sans-serif; }
+.quiz-candidate .candidate-ring { opacity: 0; transition: opacity 120ms; }
+.quiz-candidate.is-near .candidate-ring { opacity: 1; }
+.quiz-candidate.is-correct .candidate-dot { fill: #15803d; }
+.quiz-candidate.is-wrong .candidate-dot { fill: #b91c1c; }
+.quiz-candidate.is-dim { opacity: 0.3; }
+.puzzle-token { pointer-events: auto; cursor: grab; }
+.puzzle-token.is-dragging { cursor: grabbing; }
+.puzzle-token.is-answered { pointer-events: none; }
+.puzzle-token .token-plate { fill: #ffe082; stroke: #b7791f; stroke-width: 1.3; }
+.puzzle-token.is-correct .token-plate { fill: #9be3a8; stroke: #15803d; }
+.puzzle-token.is-incorrect .token-plate { fill: #ffb0aa; stroke: #b91c1c; }
+.puzzle-token .token-text { font: 700 12px/1 "Segoe UI", system-ui, sans-serif; fill: #111; pointer-events: none; }
+.puzzle-token .token-grip { stroke: #8a5a00; stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
+
+/* --- blind map of rivers and reservoirs ---------------------------------- */
+
+/* --u is the size of one screen pixel: the game map is zoomed by a CSS
+   transform, which non-scaling-stroke does not see. */
+.river-scene { --u: 1; }
+.river-land { fill: var(--paper); stroke: var(--border-line); stroke-width: calc(1.8px * var(--u)); stroke-dasharray: 12 4 2 4; vector-effect: non-scaling-stroke; }
+.river path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.river-casing { stroke: none; }
+.river-line { stroke: var(--river); stroke-width: calc(1.8px * var(--u)); }
+.river[data-hover] .river-line { stroke-width: calc(4px * var(--u)); }
+.river[data-tone] .river-casing { stroke: var(--paper); stroke-width: calc(8px * var(--u)); }
+.river[data-tone] .river-line { stroke-width: calc(4.5px * var(--u)); }
+.river[data-tone="target"] .river-line { stroke: var(--hot); }
+.river[data-tone="correct"] .river-line { stroke: var(--ok); }
+.river[data-tone="wrong"] .river-line { stroke: var(--bad); }
+.river[data-tone="placed"] .river-casing { stroke: none; }
+.river[data-tone="placed"] .river-line { stroke-width: calc(3px * var(--u)); }
+.river[data-pulse] .river-line { animation: pulse 500ms 2; }
+@keyframes pulse { 50% { opacity: 0.25; } }
+/* A reservoir is its water surface and a dot: a line so short that only its
+   round cap shows. */
+.reservoir .reservoir-shape { fill: var(--river); fill-opacity: 0.55; }
+.reservoir .river-casing { stroke: var(--paper); stroke-width: calc(13px * var(--u)); }
+.reservoir .river-line { stroke: var(--river-deep); stroke-width: calc(9px * var(--u)); }
+.reservoir[data-hover] .river-line { stroke-width: calc(13px * var(--u)); }
+.reservoir[data-tone] .river-casing { stroke: var(--paper); stroke-width: calc(19px * var(--u)); }
+.reservoir[data-tone] .river-line { stroke-width: calc(14px * var(--u)); }
+.river-scene[data-kind="river"] .reservoir:not([data-tone]) :is(.river-casing, .river-line) { stroke: none; }
+.river:focus { outline: none; }
+.river:focus-visible .river-casing { stroke: var(--ink); stroke-width: calc(9px * var(--u)); }
+.reservoir:focus-visible .river-casing { stroke: var(--ink); stroke-width: calc(19px * var(--u)); }
+
+.river-name text {
+  fill: var(--river-deep);
+  font-family: var(--font);
+  font-style: italic;
+  font-weight: 500;
+  pointer-events: none;
+}
+.river-name.is-reservoir text { font-weight: 700; }
+.river-name .river-name-halo { stroke: var(--paper); stroke-width: 0.24em; stroke-linejoin: round; }
+.river-name[data-tone="correct"] text { fill: var(--ok); }
+.river-name[data-tone="wrong"] text { fill: var(--bad); }
+.river-name[data-tone="target"] text { fill: var(--ink); }
+.river-badge { pointer-events: none; }
+.river-badge circle { fill: var(--paper); stroke: var(--river); stroke-width: 2; }
+.river-badge text { fill: var(--ink); font: 700 13px/1 var(--font); font-variant-numeric: lining-nums; }
+.river-badge[data-tone="correct"] circle { stroke: var(--ok); fill: var(--ok-tint); }
+.river-badge[data-tone="wrong"] circle { stroke: var(--bad); fill: var(--bad-tint); }
+
+.rivers-screen { grid-template-rows: auto auto minmax(0, 1fr); }
+.play-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px 20px;
+  padding: max(8px, env(safe-area-inset-top)) var(--edge-r) 8px var(--edge-l);
+}
+.play-bar h2 { flex: 1; min-width: 0; font-size: 1.3125rem; }
+.play-count { font-size: 1.1875rem; font-weight: 700; white-space: nowrap; }
+.play-score { color: var(--ink-2); white-space: nowrap; }
+
+.rivers-layout {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  min-height: 0;
+}
+.rivers-prompt { padding: 14px var(--edge-r) 10px var(--edge-l); font-size: 1.75rem; line-height: 1.15; text-align: center; text-wrap: balance; }
+.river-word { font-style: italic; font-weight: 500; color: var(--river-deep); }
+.rivers-prompt .river-word { font-size: 1.15em; }
+.rivers-viewport { position: relative; inset: auto; background: var(--ground); cursor: grab; }
+.map-host.is-over-river { cursor: pointer; }
+.rivers-panel { display: grid; justify-items: center; gap: 12px; min-height: 92px; align-content: center; padding: 12px var(--edge-r) max(16px, env(safe-area-inset-bottom)) var(--edge-l); }
+/* Room for the verdict under the options, so that the map never jumps. */
+#riversScreen[data-format="name"] .rivers-panel { min-height: 162px; align-content: start; }
+.rivers-hint { color: var(--ink-2); font-size: 1.125rem; }
+
+.rivers-options { display: grid; grid-template-columns: repeat(4, minmax(0, 190px)); gap: 10px; width: 100%; justify-content: center; }
+.river-option { min-height: 54px; padding: 6px 16px; font-size: 1.25rem; font-style: italic; font-weight: 500; }
+.river-option:disabled { opacity: 0.55; }
+.river-option[data-tone="correct"] { border-color: var(--ok); background: var(--ok-tint); color: var(--ok); opacity: 1; }
+.river-option[data-tone="wrong"] { border-color: var(--bad); background: var(--bad-tint); color: var(--bad); opacity: 1; }
+
+.rivers-answer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 28px; min-height: 52px; }
+.rivers-answer .btn-primary { min-width: 140px; }
+.rivers-verdict strong, .rivers-verdict span { display: block; }
+.rivers-verdict strong { font-size: 1.25rem; }
+.rivers-verdict[data-tone="correct"] strong { color: var(--ok); }
+.rivers-verdict[data-tone="wrong"] strong { color: var(--bad); }
+.rivers-verdict span { color: var(--ink-2); max-width: 70ch; }
+
+/* Exam and map overview: the numbered list stands beside the map, as the key
+   does on the worksheet. */
+#riversScreen:is([data-format="exam"], [data-format="learn"]) .rivers-layout { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(300px, 29vw, 372px); }
+#riversScreen:is([data-format="exam"], [data-format="learn"]) .rivers-panel {
+  grid-row: 1 / -1;
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  border-left: 1px solid var(--line);
+  background: var(--paper);
+}
+.river-list { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 8px 12px; }
+.river-list ul { display: grid; grid-auto-flow: column; grid-template: repeat(var(--rows), auto) / 1fr 1fr; gap: 0 4px; }
+.river-list h2 { padding: 12px 8px 4px; font-size: 1.0625rem; }
+.river-item { display: flex; align-items: baseline; gap: 8px; width: 100%; min-height: 32px; padding: 4px 8px; border: 0; border-radius: 5px; background: none; text-align: left; font-size: 1.125rem; font-style: italic; font-weight: 500; line-height: 1.2; }
+.river-no { flex: none; width: 1.5em; color: var(--ink-2); font-size: 0.9375rem; font-style: normal; font-weight: 400; text-align: right; }
+@media (hover: hover) { .river-item:hover { background: var(--river-tint); } }
+.river-item[aria-pressed="true"] { background: var(--hot-tint); box-shadow: inset 0 0 0 2px var(--hot); }
+.river-item:disabled { opacity: 0.45; cursor: default; }
+.river-item.is-used { color: var(--ink-2); text-decoration: line-through; }
+.river-item[data-tone="correct"] { color: var(--ok); }
+.river-item[data-tone="wrong"] { color: var(--bad); }
+.river-item[data-tone]::after { content: "✓"; margin-left: auto; padding-right: 6px; font-style: normal; font-weight: 700; }
+.river-item[data-tone="wrong"]::after { content: "✗"; }
+.rivers-detail { flex: none; padding: 14px 16px 10px; border-bottom: 1px solid var(--line); min-height: 92px; }
+.rivers-detail:empty { display: none; }
+.rivers-detail .river-word { display: block; font-size: 1.5rem; }
+.rivers-panel-foot { display: flex; gap: 8px; padding: 10px 12px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.rivers-panel-foot > button { flex: 1; padding-inline: 10px; }
+
+/* Messages stay clear of the buttons at the foot of the panel. */
+body:has(#riversScreen:not([hidden])) .toast { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 72px); }
+
+.rivers-score strong { margin-right: 6px; color: var(--river); font-size: 2.5rem; font-weight: 800; line-height: 1; }
+.rivers-mistakes li { display: grid; grid-template-columns: minmax(0, 170px) 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.rivers-mistakes li:last-child { border-bottom: 0; }
+.rivers-mistakes .river-word { font-size: 1.125rem; }
+.mistakes-panel { margin-top: 14px; }
+.mistakes-panel > p { color: var(--ink-2); }
+.mistakes-panel .rivers-mistakes { margin-top: 6px; }
+.mistakes-panel .rivers-mistakes span { color: var(--ink-2); }
+.mistakes-short { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; cursor: pointer; }
+.mistakes-short input { width: 20px; height: 20px; margin: 0; }
+
+/* --- dark: the original map pictures are drawn for white paper ----------- */
+
+:where(:root[data-theme="dark"]) .map-viewport { background: #0f202c; }
+:where(:root[data-theme="dark"]) .rivers-viewport { background: var(--ground); }
+:where(:root[data-theme="dark"]) .map-viewport:not(.rivers-viewport) .map-scene, :where(:root[data-theme="dark"]) .map-img-inline > * { filter: invert(0.89) hue-rotate(180deg) saturate(0.8); }
+:where(:root[data-theme="dark"]) .map-guide, :where(:root[data-theme="dark"]) .distance-guide { stroke: #d5e3ea; }
+:where(:root[data-theme="dark"]) .map-guide-underlay, :where(:root[data-theme="dark"]) .distance-guide-underlay { stroke: rgb(12 27 38 / 85%); }
+
+/* --- portrait phones and small windows ----------------------------------- */
+
+@media (max-width: 980px) {
+  .game-topbar { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; gap: 8px 16px; }
+  .topbar-actions { order: 0; justify-self: end; }
+  .mission-stats { justify-self: end; }
+  .classic-context { display: none; }
+  #riversScreen:is([data-format="exam"], [data-format="learn"]) .rivers-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+  .river-list ul { grid-auto-flow: row; grid-template: none; }
+}
+
+@media (max-width: 760px) {
+  /* The floating button near the thumb replaces the one in the bar. */
+  .map-next-float:not([hidden]) { display: inline-flex; }
+  .topbar-actions .win-btn:not(#endBtn, #classicEndBtn) { display: none; }
+  .win-btn { min-height: 44px; padding-inline: 14px; }
+  .mission-icon { width: 36px; height: 36px; }
+  .mission-object { gap: 10px; }
+  .mission-name { font-size: 1.4375rem; }
+  .mission-stats { gap: 14px; }
+  .map-next-float { bottom: max(64px, calc(env(safe-area-inset-bottom) + 56px)); }
+  .map-tag { display: none; }
+  .zoom-controls { flex-direction: row; } /* the corner below the border is empty */
+
+  .rivers-prompt { padding-block: 10px 8px; font-size: 1.5rem; }
+  .rivers-panel { min-height: 148px; }
+  #riversScreen[data-format="name"] .rivers-panel { min-height: 284px; }
+  .rivers-options { grid-template-columns: 1fr 1fr; }
+  .rivers-answer { width: 100%; }
+  .rivers-answer .btn-primary { flex: 1 1 100%; max-width: 420px; min-height: 52px; }
+  /* Confirming a touch must not move the map, so both buttons share one row. */
+  .rivers-hint { flex-basis: 100%; text-align: center; }
+  .rivers-answer [data-give-up] { min-height: 52px; min-width: 120px; }
+  .rivers-answer [data-give-up] + .btn-primary { flex: 1 1 0; min-width: 0; }
+  .rivers-verdict { text-align: center; }
+  .play-score { display: none; }
+
+  #riversScreen:is([data-format="exam"], [data-format="learn"]) .rivers-layout { grid-template: auto minmax(0, 1fr) minmax(0, 46%) / minmax(0, 1fr); }
+  #riversScreen:is([data-format="exam"], [data-format="learn"]) .rivers-panel { grid-row: 3; grid-column: 1; border-left: 0; border-top: 1px solid var(--line); }
+  .river-list ul { grid-auto-flow: column; grid-template: repeat(var(--rows), auto) / 1fr 1fr; }
+  .river-item { min-height: 42px; align-items: center; }
+  .rivers-detail { min-height: 0; padding-block: 10px 8px; }
+  .rivers-detail .river-word { display: inline; font-size: 1.25rem; }
+}
+
+/* The narrowest phones: a small type icon goes beside the instruction, so
+   the name gets the whole column and two-word names wrap between the words. */
+@media (max-width: 400px) {
+  .mission-object { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 6px; }
+  .mission-copy { display: contents; }
+  .mission-icon { width: 20px; height: 20px; background: none; }
+  .mission-icon svg { width: 18px; height: 18px; }
+  .mission-name { grid-column: 1 / -1; }
+}
+
+/* --- tablets --------------------------------------------------------------- */
+
+@media (pointer: coarse) {
+  .river-item { min-height: 38px; }
+}
+
+/* Upright: the map takes the whole width and the list goes under it. */
+@media (orientation: portrait) and (min-width: 761px) {
+  #riversScreen:is([data-format="exam"], [data-format="learn"]) .rivers-layout { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); }
+  #riversScreen:is([data-format="exam"], [data-format="learn"]) .rivers-viewport { aspect-ratio: 993 / 545; }
+  #riversScreen:is([data-format="exam"], [data-format="learn"]) .rivers-panel { grid-area: 3 / 1; border-left: 0; border-top: 1px solid var(--line); }
+  .rivers-detail { min-height: 0; padding-block: 10px; }
+  .rivers-detail .river-word { display: inline; margin-right: 6px; }
+}
+@media (orientation: portrait) and (min-width: 560px) {
+  .river-list { padding-inline: 12px; }
+  .river-list ul { display: block; columns: 3; column-gap: 8px; }
+  .river-list li { break-inside: avoid; }
+}
+@media (orientation: portrait) and (min-width: 761px) {
+  .river-list ul { columns: 4; }
+}
+
+/* Upright there is room under the map, so Next goes where the thumb is. */
+@media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) {
+  .map-next-float:not([hidden]) { display: inline-flex; min-width: 220px; min-height: 56px; }
+  .topbar-actions .win-btn:not(#endBtn, #classicEndBtn) { display: none; }
+}
+
+/* On its side the map fills the screen, so the card keeps only the numbers:
+   both markers carry a label and the name is in the bar. */
+@media (orientation: landscape) and (max-width: 1400px) {
+  .distance-legend { padding: 8px 12px; }
+  .distance-legend-item { display: none; }
+  .distance-legend-foot { padding: 0; border: 0; }
+}
+
+/* --- phones on their side ------------------------------------------------- */
+
+/* Height is what is missing, so the map takes all of it and everything else
+   goes into one narrow column beside it. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .zoom-controls { flex-direction: row; gap: 4px; }
+  .zoom-btn { width: 40px; height: 40px; }
+  .map-tag { display: none; }
+  .map-hint { inset: 6px auto auto 6px; margin: 0; font-size: 0.875rem; }
+
+  /* classic and quick games: the rail is on the left */
+  .game-screen, .classic-screen { --rail: calc(var(--edge-l) + clamp(124px, 17vw, 148px)); grid-template: minmax(0, 1fr) / var(--rail) minmax(0, 1fr); }
+  .game-topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    overflow-y: auto;
+    padding: max(6px, env(safe-area-inset-top)) 8px 64px var(--edge-l);
+    scrollbar-width: none;
+  }
+  .topbar-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .topbar-actions { display: contents; }
+  .topbar-actions .win-btn:not(#endBtn, #classicEndBtn) { display: none; }
+  .topbar-actions :is(#endBtn, #classicEndBtn) { flex: 1 0 auto; min-height: 40px; }
+  .game-topbar .icon-btn { width: 40px; height: 40px; }
+  .game-topbar .classic-title-wrap { gap: 0; }
+  .mission-kicker { font-size: 0.9375rem; }
+  .game-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mission-icon { display: none; }
+  .mission-name { font-size: 1.25rem; }
+  .mission-stats { flex-wrap: wrap; gap: 4px 14px; }
+  .mission-stat-label { font-size: 0.875rem; }
+  .mission-stat-value { font-size: 1.0625rem; }
+  .map-next-float:not([hidden]) { display: inline-flex; }
+  .map-next-float {
+    position: fixed;
+    left: var(--edge-l);
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: calc(var(--rail) - var(--edge-l) - 8px);
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 8px;
+    box-shadow: none;
+    transform: none;
+  }
+  /* Both markers carry a label and the points are in the rail. */
+  .distance-legend { top: 8px; padding: 4px 10px; }
+  .distance-legend-item, .distance-legend-stat:first-child { display: none; }
+  .distance-legend-foot { padding: 0; border: 0; }
+  .distance-legend-stat { display: flex; align-items: baseline; gap: 8px; }
+
+  /* blind map: the column is on the right, where the answers are */
+  .rivers-screen { --side: calc(clamp(176px, 25vw, 216px) + env(safe-area-inset-right)); grid-template: auto auto auto minmax(0, 1fr) / minmax(0, 1fr) var(--side); }
+  .rivers-layout { display: contents; }
+  .rivers-viewport { grid-area: 1 / 1 / -1 / 2; margin-left: env(safe-area-inset-left); }
+  .play-bar { grid-area: 1 / 2; gap: 6px; padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px 8px; }
+  .play-bar .icon-btn { width: 40px; height: 40px; }
+  .play-bar h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .play-bar .fullscreen-btn { order: -1; }
+  .play-bar #riversBack { order: -2; }
+  .play-bar .play-count { margin-left: auto; font-size: 1.0625rem; }
+  .play-score { display: none; }
+  .rivers-screen > .game-progress { grid-area: 2 / 2; }
+  .rivers-prompt { grid-area: 3 / 2; padding: 6px max(10px, env(safe-area-inset-right)) 4px 8px; font-size: 1.125rem; text-align: left; }
+  .rivers-panel,
+  #riversScreen:is([data-format="exam"], [data-format="learn"], [data-format="name"]) .rivers-panel { grid-area: 4 / 2; min-height: 0; border: 0; }
+  .rivers-panel { align-content: start; justify-items: stretch; gap: 8px; overflow-y: auto; padding: 4px max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) 8px; }
+  .rivers-hint { font-size: 1rem; line-height: 1.3; }
+  .rivers-options { grid-template-columns: 1fr; gap: 6px; }
+  .river-option { min-height: 42px; padding: 4px 8px; font-size: 1.125rem; }
+  .river-option:disabled:not([data-tone]) { display: none; } /* keeps Next in view */
+  .rivers-answer { flex-flow: column nowrap; align-items: stretch; gap: 8px; }
+  .rivers-answer .btn-primary, .rivers-answer [data-give-up] + .btn-primary { flex: none; min-width: 0; min-height: 44px; }
+  .rivers-answer [data-give-up] { min-height: 44px; }
+  .rivers-hint { flex-basis: auto; text-align: left; }
+  .rivers-verdict { text-align: left; line-height: 1.3; }
+  .rivers-verdict strong { font-size: 1.125rem; }
+
+  .river-list { padding: 0 4px 8px; }
+  .river-list ul { grid-auto-flow: row; grid-template: none; }
+  .river-list h2 { padding: 6px 8px 2px; font-size: 1rem; }
+  .river-item { min-height: 36px; padding-inline: 6px; font-size: 1.0625rem; }
+  .rivers-detail { min-height: 0; padding: 6px 10px; font-size: 1rem; line-height: 1.3; }
+  .rivers-detail .river-word { font-size: 1.1875rem; }
+  .rivers-panel-foot { gap: 6px; padding: 6px max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) 8px; }
+  .rivers-panel-foot > button { flex: 1 1 auto; min-height: 40px; padding: 2px 6px; font-size: 0.9375rem; line-height: 1.15; }
+}
+
+/* With enough width the exam list has two columns and shows twice the names. */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 740px) {
+  .rivers-screen:is([data-format="exam"], [data-format="learn"]) { --side: calc(284px + env(safe-area-inset-right)); }
+  .river-list ul { grid-auto-flow: column; grid-template: repeat(var(--rows), auto) / 1fr 1fr; gap: 0; }
+  .river-item { gap: 5px; padding-inline: 3px; font-size: 1rem; }
+  .river-no { width: 1.35em; font-size: 0.875rem; }
+}
+
+/* The smallest phones on their side: the answer and Next come before the fact. */
+@media (orientation: landscape) and (max-height: 340px) {
+  #riversScreen[data-format="name"] .rivers-verdict[data-tone="wrong"] span { display: none; }
+}

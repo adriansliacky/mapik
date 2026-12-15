@@ -1,0 +1,2 @@
+# Cloudflare would redirect this to the address without .html, which may fail the check
+/google6deceeae7941a6c1.html /google6deceeae7941a6c1 200

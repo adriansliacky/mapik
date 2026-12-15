@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Mapík</title>
+  <rect width="64" height="64" rx="15" fill="#0a62a9"/>
+  <g fill="none" stroke="#3f8cca" stroke-width="2.2">
+    <path d="M32 0v64M14 0c-4 21-4 43 0 64M50 0c4 21 4 43 0 64M0 22c21-4 43-4 64 0M0 56c21-4 43-4 64 0"/>
+  </g>
+  <path fill="#fff" d="M32 56c-5.2-9-15.5-16.6-15.5-28a15.5 15.5 0 0 1 31 0c0 11.4-10.3 19-15.5 28z"/>
+  <circle cx="32" cy="28" r="6.5" fill="#dd7300"/>
+</svg>

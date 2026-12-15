@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mapik.adriansliacky.sk/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://mapik.adriansliacky.sk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mapik.adriansliacky.sk/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mapik.adriansliacky.sk/"/>
+  </url>
+  <url>
+    <loc>https://mapik.adriansliacky.sk/slepa-mapa-slovenska/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://mapik.adriansliacky.sk/slepa-mapa-slovenska/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mapik.adriansliacky.sk/en/slovakia-rivers-map-quiz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mapik.adriansliacky.sk/slepa-mapa-slovenska/"/>
+  </url>
+  <url>
+    <loc>https://mapik.adriansliacky.sk/mesta-slovenska/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://mapik.adriansliacky.sk/mesta-slovenska/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mapik.adriansliacky.sk/en/slovakia-cities-map-quiz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mapik.adriansliacky.sk/mesta-slovenska/"/>
+  </url>
+  <url>
+    <loc>https://mapik.adriansliacky.sk/en/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://mapik.adriansliacky.sk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mapik.adriansliacky.sk/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mapik.adriansliacky.sk/"/>
+  </url>
+  <url>
+    <loc>https://mapik.adriansliacky.sk/en/slovakia-rivers-map-quiz/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://mapik.adriansliacky.sk/slepa-mapa-slovenska/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mapik.adriansliacky.sk/en/slovakia-rivers-map-quiz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mapik.adriansliacky.sk/slepa-mapa-slovenska/"/>
+  </url>
+  <url>
+    <loc>https://mapik.adriansliacky.sk/en/slovakia-cities-map-quiz/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://mapik.adriansliacky.sk/mesta-slovenska/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mapik.adriansliacky.sk/en/slovakia-cities-map-quiz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mapik.adriansliacky.sk/mesta-slovenska/"/>
+  </url>
+</urlset>

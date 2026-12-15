@@ -35,10 +35,12 @@ npm run deploy
 ### The Cloudflare token
 
 The workflow uses two repository secrets, `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID`. The token needs only **Workers Scripts: Edit** for the
-account, and **Workers Routes: Edit** and **Zone: Read** for `adriansliacky.sk`.
-If a release fails with an authentication error, create a new token in the
-Cloudflare dashboard and replace the secret:
+`CLOUDFLARE_ACCOUNT_ID`. The token (named "GitHub Actions: mapik deploy") has
+only **Workers Scripts: Edit** for the account, and **Workers Routes: Edit** and
+**Zone: Read** for `adriansliacky.sk`. Don't put a broader token here. If a
+release fails with an authentication error, create a new token with the same
+permissions (in the Cloudflare dashboard, or through the API with a
+token-creating token) and replace the secret:
 
 ```powershell
 gh secret set CLOUDFLARE_API_TOKEN

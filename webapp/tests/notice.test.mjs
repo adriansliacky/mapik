@@ -13,11 +13,12 @@ const html = read('index.html');
 const until = /data-rename-until="([^"]+)"/.exec(html)[1];
 
 /** Runs js/boot.js as the browser would, before first paint. */
-function boot(now, storage) {
+function boot(now, storage, hash = '') {
   const dataset = { riversUntil: '2026-12-17T00:00:00+01:00', renameUntil: until };
   vm.runInNewContext(read('js/boot.js'), {
     document: { documentElement: { dataset } },
     localStorage: storage,
+    location: { hash },
     Date: class extends Date { static now() { return now; } },
   });
   return 'renameNotice' in dataset;
@@ -36,6 +37,7 @@ test('the rename notice shows until the end of February 2027 in Slovakia', () =>
 test('a closed notice stays closed, and blocked storage does not break the page', () => {
   const now = Date.parse('2026-12-15T12:00:00Z');
   assert.equal(boot(now, store('closed')), false);
+  assert.equal(boot(now, store(null), '#from-em'), false);
   assert.equal(boot(now, blocked), true);
   assert.match(read('js/notice.js'), /localStorage\.setItem\(NOTICE_KEY, 'closed'\)/);
 });

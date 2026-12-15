@@ -1,9 +1,11 @@
-// The old address em.adriansliacky.sk: redirects only. Publish with
+// The old address em.adriansliacky.sk: redirects only (worker.js). Publish with
 // `npx wrangler deploy --config redirect/wrangler.jsonc` from the repository root.
 {
   "name": "editor-map-2",
   "compatibility_date": "2026-12-14",
-  "assets": { "directory": "./public/" },
+  "main": "./worker.js",
+  // only Google's verification file; served at its exact .html address
+  "assets": { "directory": "./public/", "html_handling": "none" },
   "workers_dev": false,
   "preview_urls": false,
   // keep the proxied DNS record for `em`; see CUSTOM_DOMAIN.md

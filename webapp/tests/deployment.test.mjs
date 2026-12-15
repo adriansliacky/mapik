@@ -88,6 +88,28 @@ test('Cloudflare deployment files are present', () => {
   assert.match(read('_redirects'), /^\/google6deceeae7941a6c1\.html \/google6deceeae7941a6c1 200$/m);
 });
 
+test('the old address redirects with the mark that opens the moved dialog', async () => {
+  const { default: worker } = await import('../../redirect/worker.js');
+  const response = worker.fetch(new Request('https://em.adriansliacky.sk/slepa-mapa-slovenska/?a=1'));
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('Location'), 'https://mapik.adriansliacky.sk/slepa-mapa-slovenska/?a=1#from-em');
+  // A static _redirects rule would answer before the Worker and drop the mark.
+  assert.ok(!fs.existsSync(path.join(REPO, 'redirect/public/_redirects')));
+  assert.ok(fs.existsSync(path.join(REPO, 'redirect/public/google6deceeae7941a6c1.html')));
+  assert.match(fs.readFileSync(path.join(REPO, 'redirect/wrangler.jsonc'), 'utf8'), /"html_handling": "none"/);
+  const moved = read('js/moved.js');
+  assert.match(moved, /'#from-em'/);
+  assert.match(moved, /history\.replaceState/);
+  // The router closes open overlays on boot; it must leave the moved dialog alone.
+  assert.match(read('js/navigation.js'), /:not\(\.moved-overlay\)/);
+  // Every page a redirected visitor can land on loads the dialog.
+  assert.match(read('index.html'), /<script type="module" src="js\/moved\.js"><\/script>/);
+  assert.match(read('404.html'), /<script type="module" src="\/js\/moved\.js"><\/script>/);
+  for (const page of ['en/', 'slepa-mapa-slovenska/', 'mesta-slovenska/', 'en/slovakia-rivers-map-quiz/']) {
+    assert.match(read(`${page}index.html`), /<script type="module" src="(?:\.\.\/)+js\/moved\.js"><\/script>/, page);
+  }
+});
+
 test('the test script runs every test file', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.match(pkg.scripts.test, /tests\//);
@@ -411,8 +433,9 @@ test('every view of the Slovakia map links the OpenStreetMap credit', () => {
   assert.equal(translateCore('© prispievatelia OpenStreetMap', 'en'), '© OpenStreetMap contributors');
 });
 
-test('code points at the new address; only the rename note names the old one', () => {
+test('code points at the new address; only the rename notes name the old one', () => {
   for (const file of fs.readdirSync(path.join(ROOT, 'js'))) {
+    if (file === 'moved.js') continue;
     const lines = read(`js/${file}`).split('\n').filter((line) => line.includes('em.adriansliacky.sk'));
     for (const line of lines) assert.match(line, /aboutFormerly/, `js/${file}: ${line.trim()}`);
   }

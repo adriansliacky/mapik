@@ -25,7 +25,9 @@ Certificates → Always Use HTTPS** is on for the whole domain and redirects
 
 Until December 2026 the site ran at `em.adriansliacky.sk`. That host now belongs
 to the Worker `editor-map-2` in [`redirect/`](redirect/), which answers every
-path with a 301 to the same path and query on `mapik.adriansliacky.sk`. Keep it
+path with a 301 to the same path and query on `mapik.adriansliacky.sk`, plus
+`#from-em`. That fragment makes the page show a one-time "new address, new name"
+dialog (`webapp/js/moved.js`); search engines ignore fragments. Keep it
 running indefinitely: old links, bookmarks and search results depend on it. It
 still serves Google's verification file, so the old Search Console property
 stays verified.
@@ -38,7 +40,7 @@ curl.exe -sI "https://em.adriansliacky.sk/slepa-mapa-slovenska/?a=1"
 ```
 
 Expected: `200` with `Server: cloudflare` for the first; `301` with
-`Location: https://mapik.adriansliacky.sk/slepa-mapa-slovenska/?a=1` for the
+`Location: https://mapik.adriansliacky.sk/slepa-mapa-slovenska/?a=1#from-em` for the
 second.
 
 The bare domain `adriansliacky.sk` is a different site, in its own project.

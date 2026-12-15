@@ -460,6 +460,7 @@ ${siblings.map((other) => `<a href="{root}${other.path}">${escape(other.name)}</
 <p>${words.credit}</p>
 <p>${words.maps}</p>
 </footer>
+<script type="module" src="{root}js/moved.js"></script>
 </body>
 </html>
 `);

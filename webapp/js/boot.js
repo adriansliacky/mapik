@@ -12,5 +12,8 @@
   } catch (error) {
     // Storage can be blocked; then the notice shows until the deadline.
   }
-  if (!closed && Date.now() < Date.parse(root.dataset.renameUntil)) root.dataset.renameNotice = '';
+  var fromOld = typeof location !== 'undefined' && location.hash === '#from-em';
+  if (!closed && !fromOld && Date.now() < Date.parse(root.dataset.renameUntil)) {
+    root.dataset.renameNotice = '';
+  }
 }());

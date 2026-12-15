@@ -320,6 +320,7 @@ input[type="radio"], input[type="checkbox"], input[type="range"] { accent-color:
   animation: fade-in 130ms;
 }
 #confirmOverlay, #classicConfirmOverlay, #classicPromptOverlay { z-index: 60; }
+.moved-overlay { z-index: 70; }
 .has-classic-overlay .overlay:not(.is-open) { opacity: 0; pointer-events: none; }
 @keyframes fade-in { from { opacity: 0; } }
 

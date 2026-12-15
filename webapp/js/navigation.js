@@ -165,11 +165,11 @@ export function replaceRoute(route) {
 
 function closeAllOverlaysDom() {
   if (typeof document === 'undefined') return;
-  for (const overlay of document.querySelectorAll('.overlay:not([hidden])')) {
+  for (const overlay of document.querySelectorAll('.overlay:not([hidden]):not(.moved-overlay)')) {
     overlay.hidden = true;
     overlay.classList.remove('is-open');
   }
-  document.body.classList.remove('overlay-open');
+  if (!document.querySelector('.overlay.moved-overlay')) document.body.classList.remove('overlay-open');
 }
 
 function showOverlayDom(id) {

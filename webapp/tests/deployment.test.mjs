@@ -169,17 +169,38 @@ test('the map picker opens the setup for the selected map', () => {
   assert.match(classic, /keyForConfigMap\(el\) === preset\.mapKey/);
 });
 
-test('the hero starts Traf sa on hard with ten questions', () => {
+test('the hero starts Traf sa on Slovak cities, hard, with ten questions', () => {
   const html = read('index.html');
   assert.match(html, /id="heroPlayBtn"[^>]*data-classic-mode="distance"[^>]*data-classic-preset="hero"/);
-  assert.match(html, /ťažká úroveň, 10 otázok/);
+  assert.match(html, /Mestá Slovenska, ťažká úroveň, 10 otázok\./);
   const classic = read('js/classic-activities.js');
-  assert.match(classic, /async function startHeroGame\(/);
-  assert.match(classic, /mode: 'distance'/);
-  assert.match(classic, /mapKey: 'slovensko'/);
-  assert.match(classic, /levelIndex: 2/);
-  assert.match(classic, /numQ: 10/);
+  const heroFn = /async function startHeroGame\(\) \{[\s\S]*?\n\}/.exec(classic);
+  assert.ok(heroFn, 'missing startHeroGame');
+  const body = heroFn[0];
+  assert.match(body, /mode: 'distance'/);
+  assert.match(body, /mapKey: 'slovensko'/);
+  assert.match(body, /testLabel: 'mestá'/);
+  const testIndex = Number(/testIndex: (\d+)/.exec(body)?.[1]);
+  const levelIndex = Number(/levelIndex: (\d+)/.exec(body)?.[1]);
+  assert.equal(Number.isInteger(testIndex), true);
+  assert.equal(levelIndex, 2);
+  assert.match(body, /numQ: 10/);
   assert.match(classic, /classicPreset/);
+
+  // Verify the hero preset matches the Slovak cities test and hard level in config.xml.
+  const config = read('data/config.xml');
+  const levels = [...config.slice(config.indexOf('<defaultlevels>'), config.indexOf('</defaultlevels>'))
+    .matchAll(/<level\b[^>]*label="([^"]+)"[^>]*maxLevel="([^"]+)"/g)];
+  assert.deepEqual(levels[levelIndex]?.slice(1), ['ťažká', '3']);
+
+  const distanceList = config.slice(config.indexOf('<distanceMapList>'), config.indexOf('</distanceMapList>'));
+  const slovakia = /<map\b[^>]*mapName="Slovensko"[^>]*>([\s\S]*?)<\/map>/.exec(distanceList);
+  assert.ok(slovakia, 'missing Slovensko in distanceMapList');
+  const tests = [...slovakia[1].matchAll(/<test\b[^>]*label="([^"]+)"[^>]*>([\s\S]*?)<\/test>/g)];
+  assert.ok(tests[testIndex], `missing testIndex ${testIndex} in Slovensko distanceMapList`);
+  assert.equal(tests[testIndex][1], 'mestá');
+  const groups = [...tests[testIndex][2].matchAll(/<group\b[^>]*label="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(groups, ['mestá']);
 });
 
 test('screens participate in browser history and expose visible back navigation', () => {

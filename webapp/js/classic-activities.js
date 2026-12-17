@@ -285,7 +285,8 @@ async function startHeroGame() {
     await startActivityGame({
       mode: 'distance',
       mapKey: 'slovensko',
-      testIndex: 0,
+      testLabel: 'mestá',
+      testIndex: 1,
       levelIndex: 2,
       numQ: 10,
     });
@@ -699,7 +700,11 @@ export async function startActivityGame(params) {
   }
   if (!mapEl) mapEl = list[params.mapIndex] || list[0];
   const tests = testsForMap(mapEl);
-  const testEl = tests[params.testIndex] || tests[0];
+  let testEl = null;
+  if (params.testLabel) {
+    testEl = tests.find((el) => el.getAttribute('label') === params.testLabel) || null;
+  }
+  if (!testEl) testEl = tests[params.testIndex] || tests[0];
   if (!mapEl || !testEl) {
     toast('Výzvu sa nepodarilo spustiť.', 'error');
     return;
@@ -712,6 +717,7 @@ export async function startActivityGame(params) {
   GAME.active = false;
   GAME.mode = params.mode;
   GAME.params = { ...params };
+  delete GAME.params.testLabel;
   GAME.params.mapIndex = list.indexOf(mapEl);
   GAME.params.mapKey = mapKey;
   GAME.params.testIndex = tests.indexOf(testEl);
